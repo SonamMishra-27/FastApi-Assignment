@@ -16,9 +16,9 @@
         "Unauthorized access attempt"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:05,959 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /dashboard without a valid session [status=401]",
+      "log_line": "2026-12-19 16:29:07,003 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /dashboard without a valid session [status=401]",
       "log_lines": [
-        "2026-12-19 07:40:05,959 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /dashboard without a valid session [status=401]"
+        "2026-12-19 16:29:07,003 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /dashboard without a valid session [status=401]"
       ]
     },
     {
@@ -41,9 +41,9 @@
         "User registered successfully"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:09,181 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=asha@example.com role=user",
+      "log_line": "2026-12-19 16:29:09,628 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=asha@example.com role=user",
       "log_lines": [
-        "2026-12-19 07:40:09,181 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=asha@example.com role=user"
+        "2026-12-19 16:29:09,628 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=asha@example.com role=user"
       ]
     },
     {
@@ -66,9 +66,9 @@
         "Invalid request data"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:11,373 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.email: value is not a valid email address: An email address must have an @-sign. [status=422]",
+      "log_line": "2026-12-19 16:29:11,465 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.email: value is not a valid email address: An email address must have an @-sign. [status=422]",
       "log_lines": [
-        "2026-12-19 07:40:11,373 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.email: value is not a valid email address: An email address must have an @-sign. [status=422]"
+        "2026-12-19 16:29:11,465 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.email: value is not a valid email address: An email address must have an @-sign. [status=422]"
       ]
     },
     {
@@ -91,9 +91,9 @@
         "Registration failed: email already registered"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:13,405 | WARNING  | support_ticket_app.errors | Registration failed: email already registered (email=asha@example.com) [status=409]",
+      "log_line": "2026-12-19 16:29:13,254 | WARNING  | support_ticket_app.errors | Registration failed: email already registered (email=asha@example.com) [status=409]",
       "log_lines": [
-        "2026-12-19 07:40:13,405 | WARNING  | support_ticket_app.errors | Registration failed: email already registered (email=asha@example.com) [status=409]"
+        "2026-12-19 16:29:13,254 | WARNING  | support_ticket_app.errors | Registration failed: email already registered (email=asha@example.com) [status=409]"
       ]
     },
     {
@@ -115,9 +115,9 @@
         "Invalid request data"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:15,425 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.name: Field required [status=422]",
+      "log_line": "2026-12-19 16:29:14,846 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.name: Field required [status=422]",
       "log_lines": [
-        "2026-12-19 07:40:15,425 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.name: Field required [status=422]"
+        "2026-12-19 16:29:14,846 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.name: Field required [status=422]"
       ]
     },
     {
@@ -141,9 +141,9 @@
         "body.role"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:17,389 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.role: Extra inputs are not permitted [status=422]",
+      "log_line": "2026-12-19 16:29:16,585 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.role: Extra inputs are not permitted [status=422]",
       "log_lines": [
-        "2026-12-19 07:40:17,389 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.role: Extra inputs are not permitted [status=422]"
+        "2026-12-19 16:29:16,585 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.role: Extra inputs are not permitted [status=422]"
       ]
     },
     {
@@ -165,9 +165,9 @@
         "Invalid login credentials"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:19,881 | WARNING  | support_ticket_app.errors | Invalid login credentials: wrong password for email=asha@example.com [status=401]",
+      "log_line": "2026-12-19 16:29:18,501 | WARNING  | support_ticket_app.errors | Invalid login credentials: wrong password for email=asha@example.com [status=401]",
       "log_lines": [
-        "2026-12-19 07:40:19,881 | WARNING  | support_ticket_app.errors | Invalid login credentials: wrong password for email=asha@example.com [status=401]"
+        "2026-12-19 16:29:18,501 | WARNING  | support_ticket_app.errors | Invalid login credentials: wrong password for email=asha@example.com [status=401]"
       ]
     },
     {
@@ -189,9 +189,9 @@
         "Invalid login credentials"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:22,280 | WARNING  | support_ticket_app.errors | Invalid login credentials: no account for email=unknown@example.com [status=401]",
+      "log_line": "2026-12-19 16:29:20,406 | WARNING  | support_ticket_app.errors | Invalid login credentials: no account for email=unknown@example.com [status=401]",
       "log_lines": [
-        "2026-12-19 07:40:22,280 | WARNING  | support_ticket_app.errors | Invalid login credentials: no account for email=unknown@example.com [status=401]"
+        "2026-12-19 16:29:20,406 | WARNING  | support_ticket_app.errors | Invalid login credentials: no account for email=unknown@example.com [status=401]"
       ]
     },
     {
@@ -213,9 +213,9 @@
         "User logged in successfully"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:24,978 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user",
+      "log_line": "2026-12-19 16:29:22,262 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user",
       "log_lines": [
-        "2026-12-19 07:40:24,978 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user"
+        "2026-12-19 16:29:22,262 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user"
       ]
     },
     {
@@ -234,9 +234,9 @@
         "User dashboard viewed"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:27,074 | INFO     | support_ticket_app.api | User dashboard viewed: user_id=2 total_tickets=0",
+      "log_line": "2026-12-19 16:29:23,804 | INFO     | support_ticket_app.api | User dashboard viewed: user_id=2 total_tickets=0",
       "log_lines": [
-        "2026-12-19 07:40:27,074 | INFO     | support_ticket_app.api | User dashboard viewed: user_id=2 total_tickets=0"
+        "2026-12-19 16:29:23,804 | INFO     | support_ticket_app.api | User dashboard viewed: user_id=2 total_tickets=0"
       ]
     },
     {
@@ -260,9 +260,9 @@
         "Ticket created successfully"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:29,488 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=2 category=Technical priority=Medium",
+      "log_line": "2026-12-19 16:29:25,398 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=2 category=Technical priority=Medium",
       "log_lines": [
-        "2026-12-19 07:40:29,488 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=2 category=Technical priority=Medium"
+        "2026-12-19 16:29:25,398 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=2 category=Technical priority=Medium"
       ]
     },
     {
@@ -287,9 +287,9 @@
         "body.user_id"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:31,671 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.user_id: Extra inputs are not permitted [status=422]",
+      "log_line": "2026-12-19 16:29:27,003 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.user_id: Extra inputs are not permitted [status=422]",
       "log_lines": [
-        "2026-12-19 07:40:31,671 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.user_id: Extra inputs are not permitted [status=422]"
+        "2026-12-19 16:29:27,003 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.user_id: Extra inputs are not permitted [status=422]"
       ]
     },
     {
@@ -312,9 +312,9 @@
         "body.title"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:33,879 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.title: Field required [status=422]",
+      "log_line": "2026-12-19 16:29:28,682 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.title: Field required [status=422]",
       "log_lines": [
-        "2026-12-19 07:40:33,879 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.title: Field required [status=422]"
+        "2026-12-19 16:29:28,682 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.title: Field required [status=422]"
       ]
     },
     {
@@ -338,9 +338,9 @@
         "body.description"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:36,073 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.description: String should have at least 1 character [status=422]",
+      "log_line": "2026-12-19 16:29:30,349 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.description: String should have at least 1 character [status=422]",
       "log_lines": [
-        "2026-12-19 07:40:36,073 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.description: String should have at least 1 character [status=422]"
+        "2026-12-19 16:29:30,349 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.description: String should have at least 1 character [status=422]"
       ]
     },
     {
@@ -364,9 +364,9 @@
         "body.priority"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:38,361 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.priority: Input should be 'Low', 'Medium' or 'High' [status=422]",
+      "log_line": "2026-12-19 16:29:32,067 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.priority: Input should be 'Low', 'Medium' or 'High' [status=422]",
       "log_lines": [
-        "2026-12-19 07:40:38,361 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.priority: Input should be 'Low', 'Medium' or 'High' [status=422]"
+        "2026-12-19 16:29:32,067 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.priority: Input should be 'Low', 'Medium' or 'High' [status=422]"
       ]
     },
     {
@@ -390,9 +390,9 @@
         "body.category"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:40,557 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.category: Input should be 'Technical', 'Billing' or 'General' [status=422]",
+      "log_line": "2026-12-19 16:29:34,161 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.category: Input should be 'Technical', 'Billing' or 'General' [status=422]",
       "log_lines": [
-        "2026-12-19 07:40:40,557 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.category: Input should be 'Technical', 'Billing' or 'General' [status=422]"
+        "2026-12-19 16:29:34,161 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.category: Input should be 'Technical', 'Billing' or 'General' [status=422]"
       ]
     },
     {
@@ -411,9 +411,9 @@
         "source=database"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:42,742 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=database (cached for 60.0s)",
+      "log_line": "2026-12-19 16:29:35,824 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=database (cached for 60.0s)",
       "log_lines": [
-        "2026-12-19 07:40:42,742 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=database (cached for 60.0s)"
+        "2026-12-19 16:29:35,824 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=database (cached for 60.0s)"
       ]
     },
     {
@@ -432,9 +432,9 @@
         "source=cache"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:44,790 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=cache",
+      "log_line": "2026-12-19 16:29:37,415 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=cache",
       "log_lines": [
-        "2026-12-19 07:40:44,790 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=cache"
+        "2026-12-19 16:29:37,415 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=cache"
       ]
     },
     {
@@ -453,9 +453,9 @@
         "Ticket retrieved"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:46,964 | INFO     | support_ticket_app.api | Ticket retrieved: ticket_id=1 user_id=2",
+      "log_line": "2026-12-19 16:29:39,067 | INFO     | support_ticket_app.api | Ticket retrieved: ticket_id=1 user_id=2",
       "log_lines": [
-        "2026-12-19 07:40:46,964 | INFO     | support_ticket_app.api | Ticket retrieved: ticket_id=1 user_id=2"
+        "2026-12-19 16:29:39,067 | INFO     | support_ticket_app.api | Ticket retrieved: ticket_id=1 user_id=2"
       ]
     },
     {
@@ -479,10 +479,10 @@
         "method=PUT"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:49,633 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=2 method=PUT",
+      "log_line": "2026-12-19 16:29:40,745 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=2 method=PUT",
       "log_lines": [
-        "2026-12-19 07:40:49,632 | INFO     | support_ticket_app.api | Cache invalidated: key=tickets:user:2",
-        "2026-12-19 07:40:49,633 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=2 method=PUT"
+        "2026-12-19 16:29:40,744 | INFO     | support_ticket_app.api | Cache invalidated: key=tickets:user:2",
+        "2026-12-19 16:29:40,745 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=2 method=PUT"
       ]
     },
     {
@@ -501,9 +501,9 @@
         "source=database"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:51,823 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=database (cached for 60.0s)",
+      "log_line": "2026-12-19 16:29:42,357 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=database (cached for 60.0s)",
       "log_lines": [
-        "2026-12-19 07:40:51,823 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=database (cached for 60.0s)"
+        "2026-12-19 16:29:42,357 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=database (cached for 60.0s)"
       ]
     },
     {
@@ -527,9 +527,9 @@
         "body.category"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:54,487 | WARNING  | support_ticket_app.errors | Invalid request data: PUT /tickets/1 - body.category: Input should be 'Technical', 'Billing' or 'General' [status=422]",
+      "log_line": "2026-12-19 16:29:44,143 | WARNING  | support_ticket_app.errors | Invalid request data: PUT /tickets/1 - body.category: Input should be 'Technical', 'Billing' or 'General' [status=422]",
       "log_lines": [
-        "2026-12-19 07:40:54,487 | WARNING  | support_ticket_app.errors | Invalid request data: PUT /tickets/1 - body.category: Input should be 'Technical', 'Billing' or 'General' [status=422]"
+        "2026-12-19 16:29:44,143 | WARNING  | support_ticket_app.errors | Invalid request data: PUT /tickets/1 - body.category: Input should be 'Technical', 'Billing' or 'General' [status=422]"
       ]
     },
     {
@@ -550,10 +550,10 @@
         "method=PATCH"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:40:57,408 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=2 method=PATCH fields=['priority']",
+      "log_line": "2026-12-19 16:29:46,017 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=2 method=PATCH fields=['priority']",
       "log_lines": [
-        "2026-12-19 07:40:57,408 | INFO     | support_ticket_app.api | Cache invalidated: key=tickets:user:2",
-        "2026-12-19 07:40:57,408 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=2 method=PATCH fields=['priority']"
+        "2026-12-19 16:29:46,017 | INFO     | support_ticket_app.api | Cache invalidated: key=tickets:user:2",
+        "2026-12-19 16:29:46,017 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=2 method=PATCH fields=['priority']"
       ]
     },
     {
@@ -572,9 +572,9 @@
         "Ticket not found"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:00,380 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (GET /tickets/9999) [status=404]",
+      "log_line": "2026-12-19 16:29:47,775 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (GET /tickets/9999) [status=404]",
       "log_lines": [
-        "2026-12-19 07:41:00,380 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (GET /tickets/9999) [status=404]"
+        "2026-12-19 16:29:47,775 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (GET /tickets/9999) [status=404]"
       ]
     },
     {
@@ -598,9 +598,9 @@
         "Ticket not found"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:02,836 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (PUT /tickets/9999) [status=404]",
+      "log_line": "2026-12-19 16:29:49,491 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (PUT /tickets/9999) [status=404]",
       "log_lines": [
-        "2026-12-19 07:41:02,836 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (PUT /tickets/9999) [status=404]"
+        "2026-12-19 16:29:49,491 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (PUT /tickets/9999) [status=404]"
       ]
     },
     {
@@ -619,9 +619,9 @@
         "Ticket not found"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:05,085 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (DELETE /tickets/9999) [status=404]",
+      "log_line": "2026-12-19 16:29:51,200 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (DELETE /tickets/9999) [status=404]",
       "log_lines": [
-        "2026-12-19 07:41:05,085 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (DELETE /tickets/9999) [status=404]"
+        "2026-12-19 16:29:51,200 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (DELETE /tickets/9999) [status=404]"
       ]
     },
     {
@@ -644,9 +644,9 @@
         "User registered successfully"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:08,256 | INFO     | support_ticket_app.api | User registered successfully: user_id=3 email=ben@example.com role=user",
+      "log_line": "2026-12-19 16:29:53,490 | INFO     | support_ticket_app.api | User registered successfully: user_id=3 email=ben@example.com role=user",
       "log_lines": [
-        "2026-12-19 07:41:08,256 | INFO     | support_ticket_app.api | User registered successfully: user_id=3 email=ben@example.com role=user"
+        "2026-12-19 16:29:53,490 | INFO     | support_ticket_app.api | User registered successfully: user_id=3 email=ben@example.com role=user"
       ]
     },
     {
@@ -668,9 +668,9 @@
         "User logged in successfully"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:10,808 | INFO     | support_ticket_app.api | User logged in successfully: user_id=3 role=user",
+      "log_line": "2026-12-19 16:29:55,604 | INFO     | support_ticket_app.api | User logged in successfully: user_id=3 role=user",
       "log_lines": [
-        "2026-12-19 07:41:10,808 | INFO     | support_ticket_app.api | User logged in successfully: user_id=3 role=user"
+        "2026-12-19 16:29:55,604 | INFO     | support_ticket_app.api | User logged in successfully: user_id=3 role=user"
       ]
     },
     {
@@ -689,9 +689,9 @@
         "Forbidden access"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:12,918 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=3 attempted to access ticket_id=1 owned by user_id=2 (GET /tickets/1) [status=403]",
+      "log_line": "2026-12-19 16:29:57,415 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=3 attempted to access ticket_id=1 owned by user_id=2 (GET /tickets/1) [status=403]",
       "log_lines": [
-        "2026-12-19 07:41:12,918 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=3 attempted to access ticket_id=1 owned by user_id=2 (GET /tickets/1) [status=403]"
+        "2026-12-19 16:29:57,415 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=3 attempted to access ticket_id=1 owned by user_id=2 (GET /tickets/1) [status=403]"
       ]
     },
     {
@@ -710,9 +710,9 @@
         "Forbidden access"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:15,215 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=3 attempted to access ticket_id=1 owned by user_id=2 (DELETE /tickets/1) [status=403]",
+      "log_line": "2026-12-19 16:29:59,139 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=3 attempted to access ticket_id=1 owned by user_id=2 (DELETE /tickets/1) [status=403]",
       "log_lines": [
-        "2026-12-19 07:41:15,215 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=3 attempted to access ticket_id=1 owned by user_id=2 (DELETE /tickets/1) [status=403]"
+        "2026-12-19 16:29:59,139 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=3 attempted to access ticket_id=1 owned by user_id=2 (DELETE /tickets/1) [status=403]"
       ]
     },
     {
@@ -731,9 +731,9 @@
         "Forbidden access"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:17,425 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=2 role=user attempted administrator operation (GET /admin/dashboard) [status=403]",
+      "log_line": "2026-12-19 16:30:00,867 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=2 role=user attempted administrator operation (GET /admin/dashboard) [status=403]",
       "log_lines": [
-        "2026-12-19 07:41:17,425 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=2 role=user attempted administrator operation (GET /admin/dashboard) [status=403]"
+        "2026-12-19 16:30:00,867 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=2 role=user attempted administrator operation (GET /admin/dashboard) [status=403]"
       ]
     },
     {
@@ -754,9 +754,9 @@
         "Forbidden access"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:19,500 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=2 role=user attempted administrator operation (PATCH /admin/tickets/1) [status=403]",
+      "log_line": "2026-12-19 16:30:02,692 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=2 role=user attempted administrator operation (PATCH /admin/tickets/1) [status=403]",
       "log_lines": [
-        "2026-12-19 07:41:19,500 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=2 role=user attempted administrator operation (PATCH /admin/tickets/1) [status=403]"
+        "2026-12-19 16:30:02,692 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=2 role=user attempted administrator operation (PATCH /admin/tickets/1) [status=403]"
       ]
     },
     {
@@ -780,9 +780,9 @@
         "Ticket created successfully"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:21,561 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=2 user_id=2 category=Billing priority=Low",
+      "log_line": "2026-12-19 16:30:04,601 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=2 user_id=2 category=Billing priority=Low",
       "log_lines": [
-        "2026-12-19 07:41:21,561 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=2 user_id=2 category=Billing priority=Low"
+        "2026-12-19 16:30:04,601 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=2 user_id=2 category=Billing priority=Low"
       ]
     },
     {
@@ -801,9 +801,9 @@
         "Ticket deleted"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:23,672 | INFO     | support_ticket_app.api | Ticket deleted: ticket_id=2 by user_id=2",
+      "log_line": "2026-12-19 16:30:06,324 | INFO     | support_ticket_app.api | Ticket deleted: ticket_id=2 by user_id=2",
       "log_lines": [
-        "2026-12-19 07:41:23,672 | INFO     | support_ticket_app.api | Ticket deleted: ticket_id=2 by user_id=2"
+        "2026-12-19 16:30:06,324 | INFO     | support_ticket_app.api | Ticket deleted: ticket_id=2 by user_id=2"
       ]
     },
     {
@@ -822,9 +822,9 @@
         "User logged out"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:25,843 | INFO     | support_ticket_app.api | User logged out: user_id=2",
+      "log_line": "2026-12-19 16:30:07,949 | INFO     | support_ticket_app.api | User logged out: user_id=2",
       "log_lines": [
-        "2026-12-19 07:41:25,843 | INFO     | support_ticket_app.api | User logged out: user_id=2"
+        "2026-12-19 16:30:07,949 | INFO     | support_ticket_app.api | User logged out: user_id=2"
       ]
     },
     {
@@ -843,9 +843,9 @@
         "Unauthorized access attempt"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:28,118 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /tickets without a valid session [status=401]",
+      "log_line": "2026-12-19 16:30:09,678 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /tickets without a valid session [status=401]",
       "log_lines": [
-        "2026-12-19 07:41:28,118 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /tickets without a valid session [status=401]"
+        "2026-12-19 16:30:09,678 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /tickets without a valid session [status=401]"
       ]
     },
     {
@@ -867,9 +867,9 @@
         "User logged in successfully"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:31,748 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=admin",
+      "log_line": "2026-12-19 16:30:11,995 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=admin",
       "log_lines": [
-        "2026-12-19 07:41:31,748 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=admin"
+        "2026-12-19 16:30:11,995 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=admin"
       ]
     },
     {
@@ -888,9 +888,9 @@
         "Admin dashboard viewed"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:34,306 | INFO     | support_ticket_app.api | Admin dashboard viewed: administrator user_id=1",
+      "log_line": "2026-12-19 16:30:13,744 | INFO     | support_ticket_app.api | Admin dashboard viewed: administrator user_id=1",
       "log_lines": [
-        "2026-12-19 07:41:34,306 | INFO     | support_ticket_app.api | Admin dashboard viewed: administrator user_id=1"
+        "2026-12-19 16:30:13,744 | INFO     | support_ticket_app.api | Admin dashboard viewed: administrator user_id=1"
       ]
     },
     {
@@ -909,9 +909,9 @@
         "Admin retrieved all users"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:36,176 | INFO     | support_ticket_app.api | Admin retrieved all users: administrator user_id=1 count=3",
+      "log_line": "2026-12-19 16:30:15,437 | INFO     | support_ticket_app.api | Admin retrieved all users: administrator user_id=1 count=3",
       "log_lines": [
-        "2026-12-19 07:41:36,176 | INFO     | support_ticket_app.api | Admin retrieved all users: administrator user_id=1 count=3"
+        "2026-12-19 16:30:15,437 | INFO     | support_ticket_app.api | Admin retrieved all users: administrator user_id=1 count=3"
       ]
     },
     {
@@ -930,9 +930,9 @@
         "Admin retrieved all tickets"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:38,170 | INFO     | support_ticket_app.api | Admin retrieved all tickets: administrator user_id=1 count=1",
+      "log_line": "2026-12-19 16:30:17,059 | INFO     | support_ticket_app.api | Admin retrieved all tickets: administrator user_id=1 count=1",
       "log_lines": [
-        "2026-12-19 07:41:38,170 | INFO     | support_ticket_app.api | Admin retrieved all tickets: administrator user_id=1 count=1"
+        "2026-12-19 16:30:17,059 | INFO     | support_ticket_app.api | Admin retrieved all tickets: administrator user_id=1 count=1"
       ]
     },
     {
@@ -953,9 +953,9 @@
         "Admin activity"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:40,446 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): status 'Open' -> 'In Progress'",
+      "log_line": "2026-12-19 16:30:18,727 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): status 'Open' -> 'In Progress'",
       "log_lines": [
-        "2026-12-19 07:41:40,446 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): status 'Open' -> 'In Progress'"
+        "2026-12-19 16:30:18,727 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): status 'Open' -> 'In Progress'"
       ]
     },
     {
@@ -976,9 +976,9 @@
         "Admin activity"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:42,953 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): priority 'Medium' -> 'Low'",
+      "log_line": "2026-12-19 16:30:20,289 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): priority 'Medium' -> 'Low'",
       "log_lines": [
-        "2026-12-19 07:41:42,953 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): priority 'Medium' -> 'Low'"
+        "2026-12-19 16:30:20,289 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): priority 'Medium' -> 'Low'"
       ]
     },
     {
@@ -1000,9 +1000,9 @@
         "Admin activity"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:45,788 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): status 'In Progress' -> 'In Progress', priority 'Low' -> 'High'",
+      "log_line": "2026-12-19 16:30:21,910 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): status 'In Progress' -> 'In Progress', priority 'Low' -> 'High'",
       "log_lines": [
-        "2026-12-19 07:41:45,788 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): status 'In Progress' -> 'In Progress', priority 'Low' -> 'High'"
+        "2026-12-19 16:30:21,910 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): status 'In Progress' -> 'In Progress', priority 'Low' -> 'High'"
       ]
     },
     {
@@ -1026,9 +1026,9 @@
         "Forbidden access"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:48,021 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=1 role=admin attempted a normal-user-only operation (POST /tickets) [status=403]",
+      "log_line": "2026-12-19 16:30:23,443 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=1 role=admin attempted a normal-user-only operation (POST /tickets) [status=403]",
       "log_lines": [
-        "2026-12-19 07:41:48,021 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=1 role=admin attempted a normal-user-only operation (POST /tickets) [status=403]"
+        "2026-12-19 16:30:23,443 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=1 role=admin attempted a normal-user-only operation (POST /tickets) [status=403]"
       ]
     },
     {
@@ -1047,10 +1047,10 @@
         "Admin activity"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:50,252 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 deleted ticket_id=1 (owner user_id=2)",
+      "log_line": "2026-12-19 16:30:25,061 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 deleted ticket_id=1 (owner user_id=2)",
       "log_lines": [
-        "2026-12-19 07:41:50,252 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 deleted ticket_id=1 (owner user_id=2)",
-        "2026-12-19 07:41:50,252 | INFO     | support_ticket_app.api | Ticket deleted: ticket_id=1 by user_id=1"
+        "2026-12-19 16:30:25,061 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 deleted ticket_id=1 (owner user_id=2)",
+        "2026-12-19 16:30:25,061 | INFO     | support_ticket_app.api | Ticket deleted: ticket_id=1 by user_id=1"
       ]
     },
     {
@@ -1069,9 +1069,9 @@
         "User logged out"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:52,745 | INFO     | support_ticket_app.api | User logged out: user_id=1",
+      "log_line": "2026-12-19 16:30:26,550 | INFO     | support_ticket_app.api | User logged out: user_id=1",
       "log_lines": [
-        "2026-12-19 07:41:52,745 | INFO     | support_ticket_app.api | User logged out: user_id=1"
+        "2026-12-19 16:30:26,550 | INFO     | support_ticket_app.api | User logged out: user_id=1"
       ]
     },
     {
@@ -1090,9 +1090,9 @@
         "Unauthorized access attempt"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:41:54,751 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /admin/users without a valid session [status=401]",
+      "log_line": "2026-12-19 16:30:28,005 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /admin/users without a valid session [status=401]",
       "log_lines": [
-        "2026-12-19 07:41:54,751 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /admin/users without a valid session [status=401]"
+        "2026-12-19 16:30:28,005 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /admin/users without a valid session [status=401]"
       ]
     },
     {
@@ -1116,9 +1116,9 @@
         "Database operation failed while creating ticket"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:42:01,916 | ERROR    | support_ticket_app.errors | Database operation failed while creating ticket (OperationalError)",
+      "log_line": "2026-12-19 16:30:35,276 | ERROR    | support_ticket_app.errors | Database operation failed while creating ticket (OperationalError)",
       "log_lines": [
-        "2026-12-19 07:42:01,916 | ERROR    | support_ticket_app.errors | Database operation failed while creating ticket (OperationalError)"
+        "2026-12-19 16:30:35,276 | ERROR    | support_ticket_app.errors | Database operation failed while creating ticket (OperationalError)"
       ]
     },
     {
@@ -1137,9 +1137,9 @@
         "Database operation failed while retrieving tickets"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:42:05,271 | ERROR    | support_ticket_app.errors | Database operation failed while retrieving tickets (OperationalError)",
+      "log_line": "2026-12-19 16:30:37,003 | ERROR    | support_ticket_app.errors | Database operation failed while retrieving tickets (OperationalError)",
       "log_lines": [
-        "2026-12-19 07:42:05,271 | ERROR    | support_ticket_app.errors | Database operation failed while retrieving tickets (OperationalError)"
+        "2026-12-19 16:30:37,003 | ERROR    | support_ticket_app.errors | Database operation failed while retrieving tickets (OperationalError)"
       ]
     },
     {
@@ -1163,9 +1163,9 @@
         "Unexpected application exception during PUT /tickets/1"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:42:08,522 | ERROR    | support_ticket_app.errors | Unexpected application exception during PUT /tickets/1: RuntimeError [status=500]",
+      "log_line": "2026-12-19 16:30:38,652 | ERROR    | support_ticket_app.errors | Unexpected application exception during PUT /tickets/1: RuntimeError [status=500]",
       "log_lines": [
-        "2026-12-19 07:42:08,522 | ERROR    | support_ticket_app.errors | Unexpected application exception during PUT /tickets/1: RuntimeError [status=500]"
+        "2026-12-19 16:30:38,652 | ERROR    | support_ticket_app.errors | Unexpected application exception during PUT /tickets/1: RuntimeError [status=500]"
       ]
     },
     {
@@ -1184,9 +1184,9 @@
         "Unexpected application exception during DELETE /tickets/1"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:42:11,070 | ERROR    | support_ticket_app.errors | Unexpected application exception during DELETE /tickets/1: RuntimeError [status=500]",
+      "log_line": "2026-12-19 16:30:40,436 | ERROR    | support_ticket_app.errors | Unexpected application exception during DELETE /tickets/1: RuntimeError [status=500]",
       "log_lines": [
-        "2026-12-19 07:42:11,070 | ERROR    | support_ticket_app.errors | Unexpected application exception during DELETE /tickets/1: RuntimeError [status=500]"
+        "2026-12-19 16:30:40,436 | ERROR    | support_ticket_app.errors | Unexpected application exception during DELETE /tickets/1: RuntimeError [status=500]"
       ]
     },
     {
@@ -1205,9 +1205,9 @@
         "Unexpected application exception during GET /tickets/1"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:42:13,281 | ERROR    | support_ticket_app.errors | Unexpected application exception during GET /tickets/1: RuntimeError [status=500]",
+      "log_line": "2026-12-19 16:30:42,139 | ERROR    | support_ticket_app.errors | Unexpected application exception during GET /tickets/1: RuntimeError [status=500]",
       "log_lines": [
-        "2026-12-19 07:42:13,281 | ERROR    | support_ticket_app.errors | Unexpected application exception during GET /tickets/1: RuntimeError [status=500]"
+        "2026-12-19 16:30:42,139 | ERROR    | support_ticket_app.errors | Unexpected application exception during GET /tickets/1: RuntimeError [status=500]"
       ]
     },
     {
@@ -1226,9 +1226,9 @@
         "Database operation failed: GET /tickets"
       ],
       "log_verified": true,
-      "log_line": "2026-12-19 07:42:15,650 | ERROR    | support_ticket_app.errors | Database operation failed: GET /tickets (OperationalError) [status=500]",
+      "log_line": "2026-12-19 16:30:43,793 | ERROR    | support_ticket_app.errors | Database operation failed: GET /tickets (OperationalError) [status=500]",
       "log_lines": [
-        "2026-12-19 07:42:15,650 | ERROR    | support_ticket_app.errors | Database operation failed: GET /tickets (OperationalError) [status=500]"
+        "2026-12-19 16:30:43,793 | ERROR    | support_ticket_app.errors | Database operation failed: GET /tickets (OperationalError) [status=500]"
       ]
     }
   ],
@@ -1239,14 +1239,14 @@
       "path": "/login",
       "status": 200,
       "request_cookie": "",
-      "set_cookie": "session=eyJ1c2VyX2lkIjogMiwgInJvbGUiOiAidXNlciJ9.ayY06A.ncuer1BMC7_NDnmdbhcx_Bkl2LI; path=/; Max-Age=3600; httponly; samesite=lax"
+      "set_cookie": "session=eyJ1c2VyX2lkIjogMiwgInJvbGUiOiAidXNlciJ9.ayZjig.FIXb-OFkr8eiZfQumPnSUHAaFpI; path=/; Max-Age=3600; httponly; samesite=lax"
     },
     "P03": {
       "title": "Access user dashboard (session cookie sent)",
       "method": "GET",
       "path": "/dashboard",
       "status": 200,
-      "request_cookie": "session=eyJ1c2VyX2lkIjogMiwgInJvbGUiOiAidXNlciJ9.ayY06A.ncuer1BMC7_NDnmdbhcx_Bkl2LI",
+      "request_cookie": "session=eyJ1c2VyX2lkIjogMiwgInJvbGUiOiAidXNlciJ9.ayZjig.FIXb-OFkr8eiZfQumPnSUHAaFpI",
       "set_cookie": ""
     },
     "N07": {
@@ -1254,7 +1254,7 @@
       "method": "GET",
       "path": "/admin/dashboard",
       "status": 403,
-      "request_cookie": "session=eyJ1c2VyX2lkIjogMiwgInJvbGUiOiAidXNlciJ9.ayY06A.ncuer1BMC7_NDnmdbhcx_Bkl2LI",
+      "request_cookie": "session=eyJ1c2VyX2lkIjogMiwgInJvbGUiOiAidXNlciJ9.ayZjig.FIXb-OFkr8eiZfQumPnSUHAaFpI",
       "set_cookie": ""
     },
     "P10": {
@@ -1262,7 +1262,7 @@
       "method": "POST",
       "path": "/logout",
       "status": 200,
-      "request_cookie": "session=eyJ1c2VyX2lkIjogMiwgInJvbGUiOiAidXNlciJ9.ayY06A.ncuer1BMC7_NDnmdbhcx_Bkl2LI",
+      "request_cookie": "session=eyJ1c2VyX2lkIjogMiwgInJvbGUiOiAidXNlciJ9.ayZjig.FIXb-OFkr8eiZfQumPnSUHAaFpI",
       "set_cookie": "session=null; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; httponly; samesite=lax"
     },
     "N16": {
@@ -1279,14 +1279,14 @@
       "path": "/login",
       "status": 200,
       "request_cookie": "",
-      "set_cookie": "session=eyJ1c2VyX2lkIjogMSwgInJvbGUiOiAiYWRtaW4ifQ==.ayY1Kw.ZJFuuYHrsTCXkMuaJB5oo6HR5sk; path=/; Max-Age=3600; httponly; samesite=lax"
+      "set_cookie": "session=eyJ1c2VyX2lkIjogMSwgInJvbGUiOiAiYWRtaW4ifQ==.ayZjuw.zrHafYkYGmIWvyB0yaiK2OmkFd8; path=/; Max-Age=3600; httponly; samesite=lax"
     },
     "P12": {
       "title": "Access admin dashboard",
       "method": "GET",
       "path": "/admin/dashboard",
       "status": 200,
-      "request_cookie": "session=eyJ1c2VyX2lkIjogMSwgInJvbGUiOiAiYWRtaW4ifQ==.ayY1Kw.ZJFuuYHrsTCXkMuaJB5oo6HR5sk",
+      "request_cookie": "session=eyJ1c2VyX2lkIjogMSwgInJvbGUiOiAiYWRtaW4ifQ==.ayZjuw.zrHafYkYGmIWvyB0yaiK2OmkFd8",
       "set_cookie": ""
     }
   }
