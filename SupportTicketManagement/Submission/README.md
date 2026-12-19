@@ -194,3 +194,9 @@ scenario id (`test_P01_...`, `test_N08_...`, `test_E01_...`). The mapping Scenar
 MagicMock tests (`tests/test_mocking.py`): the real `TicketRepository` dependency and the session-authentication dependency are replaced
 with `MagicMock` objects via `app.dependency_overrides`; tests assert status codes, response bodies, call arguments
 (`assert_called_once_with`) and logged errors - the application itself is not mocked.
+
+## 15. GitHub repository
+
+- Repository URL: https://github.com/SonamMishra-27/FastApi-Assignment
+- Branch: `main`
+- Final commit ID: `b457646ff7cf42d8601e8d9e1e7f22612e1b4cc0`
