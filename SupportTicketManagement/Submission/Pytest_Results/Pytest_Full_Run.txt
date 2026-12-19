@@ -29,4 +29,4 @@ tests/test_tickets.py::test_admin_workflow PASSED                        [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 15 passed, 1 warning in 26.92s ========================
+======================= 15 passed, 1 warning in 41.98s ========================

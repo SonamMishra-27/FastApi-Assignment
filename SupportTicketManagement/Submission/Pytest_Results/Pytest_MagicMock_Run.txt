@@ -20,4 +20,4 @@ tests/test_mocking.py::test_controlled_unexpected_exception PASSED       [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 7 passed, 1 warning in 11.97s ========================
+======================== 7 passed, 1 warning in 17.12s ========================

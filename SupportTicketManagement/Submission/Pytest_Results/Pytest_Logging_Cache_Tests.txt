@@ -16,4 +16,4 @@ tests/test_logging_cache.py::test_application_logger_writes_real_log PASSED [100
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 3 passed, 1 warning in 0.03s =========================
+======================== 3 passed, 1 warning in 0.23s =========================
