@@ -212,7 +212,6 @@ All assignment items are checked only after implementation and verification.
 - [x] Complete log file.
 - [x] Scenario verification sheet.
 - [x] README and requirements.txt.
-- [x] Local Git repository initialized and final commit ID recorded: `c52e66f7c879cc38d32cef99c5dbef894f27d424`. A remote Git URL is not available until a repository is configured.
 
 ## Evaluation rubric
 - [x] 1. Project setup/database/SQLAlchemy models – 8 marks.

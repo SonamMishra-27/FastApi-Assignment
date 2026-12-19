@@ -34,6 +34,9 @@ SupportTicketManagement/
   crud.py
   logging_config.py
   cache.py
+  AUDIT_REPORT.md
+  SCENARIO_VERIFICATION_SHEET.md
+  .gitignore
   seed_admin.py
   fault_server.py
   pytest.ini
@@ -64,6 +67,8 @@ SupportTicketManagement/
     Logs/application.log
     Scenario_Verification_Sheet.xlsx
     Scenario_Verification_Sheet.md
+    scenario_run_results.json
+    AUDIT_REPORT.md
     README.md
 ```
 

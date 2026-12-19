@@ -13,8 +13,9 @@ from database import Base, engine, get_db
 from logging_config import logger
 from models import SupportTicket, User
 from schemas import (
-    AdminTicketPatch, LoginRequest, RegisterRequest, TicketCreate,
-    TicketPatch, TicketPut, TicketResponse, UserResponse,
+    AdminDashboardResponse, AdminTicketPatch, AdminTicketResponse,
+    LoginRequest, RegisterRequest, TicketCreate, TicketPatch, TicketPut,
+    TicketResponse, UserDashboardResponse, UserResponse,
 )
 
 SESSION_SECRET = os.getenv("SESSION_SECRET")
@@ -156,7 +157,7 @@ def logout(request: Request):
     logger.info("User logged out")
     return {"detail": "Logout successful"}
 
-@app.get("/dashboard")
+@app.get("/dashboard", response_model=UserDashboardResponse)
 def user_dashboard(request: Request, db: Session = Depends(get_db)):
     user_id, role = current_session(request)
     if role != "user":
@@ -289,7 +290,7 @@ def delete_ticket(ticket_id: int, request: Request, db: Session = Depends(get_db
         logger.error("Unexpected exception during ticket deletion", exc_info=True)
         raise HTTPException(status_code=500, detail="An unexpected error occurred")
 
-@app.get("/admin/dashboard")
+@app.get("/admin/dashboard", response_model=AdminDashboardResponse)
 def admin_dashboard(request: Request, db: Session = Depends(get_db)):
     require_admin(request)
     tickets = db.query(SupportTicket).all()
@@ -309,12 +310,18 @@ def admin_users(request: Request, db: Session = Depends(get_db)):
     logger.info("Administrator retrieved all users")
     return users
 
-@app.get("/admin/tickets", response_model=list[TicketResponse])
+@app.get("/admin/tickets", response_model=list[AdminTicketResponse])
 def admin_tickets(request: Request, db: Session = Depends(get_db)):
     require_admin(request)
     tickets = db.query(SupportTicket).all()
     logger.info("Administrator retrieved all tickets")
-    return tickets
+    return [
+        {
+            **TicketResponse.model_validate(ticket).model_dump(),
+            "associated_user": UserResponse.model_validate(ticket.user),
+        }
+        for ticket in tickets
+    ]
 
 @app.patch("/admin/tickets/{ticket_id}", response_model=TicketResponse)
 def admin_patch_ticket(ticket_id: int, data: AdminTicketPatch, request: Request, db: Session = Depends(get_db)):

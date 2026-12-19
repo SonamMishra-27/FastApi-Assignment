@@ -85,7 +85,8 @@ def test_admin_workflow(client):
     assert client.post("/login", json={"email": "admin@example.com", "password": "Admin@123"}).status_code == 200
     assert client.get("/admin/dashboard").status_code == 200
     assert client.get("/admin/users").status_code == 200
-    assert client.get("/admin/tickets").status_code == 200
+    admin_tickets = client.get("/admin/tickets")
+    assert admin_tickets.status_code == 200
 
     register(client)
     login(client)
@@ -93,6 +94,9 @@ def test_admin_workflow(client):
     ticket_id = ticket.json()["id"]
     client.post("/logout")
     client.post("/login", json={"email": "admin@example.com", "password": "Admin@123"})
+    admin_tickets = client.get("/admin/tickets")
+    assert admin_tickets.status_code == 200
+    assert admin_tickets.json()[0]["associated_user"]["email"] == "asha@example.com"
     r = client.patch(f"/admin/tickets/{ticket_id}", json={"status": "In Progress", "priority": "High"})
     assert r.status_code == 200
     assert r.json()["status"] == "In Progress" and r.json()["priority"] == "High"

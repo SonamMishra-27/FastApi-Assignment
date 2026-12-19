@@ -70,5 +70,26 @@ class UserResponse(BaseModel):
     role: str
     is_active: bool
 
+class UserDashboardResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    user_id: int
+    user_name: str
+    total_tickets: int
+    open_tickets: int
+    in_progress_tickets: int
+    resolved_tickets: int
+    recent_tickets: list[TicketResponse]
+
+class AdminDashboardResponse(BaseModel):
+    total_users: int
+    total_tickets: int
+    open_tickets: int
+    in_progress_tickets: int
+    resolved_tickets: int
+    closed_tickets: int
+
+class AdminTicketResponse(TicketResponse):
+    associated_user: UserResponse
+
 class TicketCreateResponse(TicketResponse):
     pass
