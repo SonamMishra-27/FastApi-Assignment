@@ -1,0 +1,991 @@
+2026-12-19 15:57:30,835 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:31,932 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:57:33,116 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=admin
+2026-12-19 15:57:33,696 | INFO     | support_ticket_app.api | User registered successfully: user_id=3 email=cara@example.com role=user
+2026-12-19 15:57:33,697 | WARNING  | support_ticket_app.errors | Registration failed: email already registered (email=cara@example.com) [status=409]
+2026-12-19 15:57:34,255 | INFO     | support_ticket_app.api | User logged in successfully: user_id=3 role=user
+2026-12-19 15:57:34,781 | WARNING  | support_ticket_app.errors | Invalid login credentials: wrong password for email=cara@example.com [status=401]
+2026-12-19 15:57:34,805 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:57:34,843 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=1 source=database (cached for 60.0s)
+2026-12-19 15:57:34,883 | INFO     | support_ticket_app.api | Cache invalidated: key=tickets:user:1
+2026-12-19 15:57:34,883 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=1 method=PUT
+2026-12-19 15:57:34,906 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=1 method=PATCH fields=['priority']
+2026-12-19 15:57:34,930 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=2 updated ticket_id=1 (owner user_id=1): status 'Open' -> 'Resolved'
+2026-12-19 15:57:34,964 | INFO     | support_ticket_app.api | Ticket deleted: ticket_id=1 by user_id=1
+2026-12-19 15:57:34,998 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=1 requested by user_id=1 (GET /tickets/1) [status=404]
+2026-12-19 15:57:35,017 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=1 role=user attempted administrator operation (GET /admin/users) [status=403]
+2026-12-19 15:57:35,032 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /dashboard without a valid session [status=401]
+2026-12-19 15:57:35,066 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.title: Field required; body.description: Field required; body.category: Field required; body.priority: Field required [status=422]
+2026-12-19 15:57:35,072 | INFO     | support_ticket_app.api | User logged out: user_id=1
+2026-12-19 15:57:35,583 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:36,066 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:57:36,529 | WARNING  | support_ticket_app.errors | Invalid login credentials: wrong password for email=asha@example.com [status=401]
+2026-12-19 15:57:36,547 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.email: value is not a valid email address: An email address must have an @-sign. [status=422]
+2026-12-19 15:57:37,053 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=dina@example.com role=user
+2026-12-19 15:57:37,094 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.email: value is not a valid email address: An email address must have an @-sign. [status=422]
+2026-12-19 15:57:37,116 | WARNING  | support_ticket_app.errors | HTTP 404 - Not Found: GET /does-not-exist [status=404]
+2026-12-19 15:57:37,616 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:38,117 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:57:38,146 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:57:38,166 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=1 source=database (cached for 60.0s)
+2026-12-19 15:57:38,182 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=1 source=cache
+2026-12-19 15:57:38,689 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:39,166 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:57:39,182 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=0 source=database (cached for 60.0s)
+2026-12-19 15:57:39,223 | INFO     | support_ticket_app.api | Cache invalidated: key=tickets:user:1
+2026-12-19 15:57:39,223 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:57:39,232 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=1 source=database (cached for 60.0s)
+2026-12-19 15:57:39,247 | INFO     | support_ticket_app.api | Cache invalidated: key=tickets:user:1
+2026-12-19 15:57:39,247 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=1 method=PUT
+2026-12-19 15:57:39,266 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=1 source=database (cached for 60.0s)
+2026-12-19 15:57:39,289 | INFO     | support_ticket_app.api | Cache invalidated: key=tickets:user:1
+2026-12-19 15:57:39,289 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=1 method=PATCH fields=['priority']
+2026-12-19 15:57:39,322 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=1 source=database (cached for 60.0s)
+2026-12-19 15:57:39,347 | INFO     | support_ticket_app.api | Cache invalidated: key=tickets:user:1
+2026-12-19 15:57:39,347 | INFO     | support_ticket_app.api | Ticket deleted: ticket_id=1 by user_id=1
+2026-12-19 15:57:39,373 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=0 source=database (cached for 60.0s)
+2026-12-19 15:57:40,016 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:40,594 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:57:41,572 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=admin
+2026-12-19 15:57:41,572 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:57:41,594 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=1 source=database (cached for 60.0s)
+2026-12-19 15:57:41,610 | INFO     | support_ticket_app.api | Cache invalidated: key=tickets:user:1
+2026-12-19 15:57:41,614 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=2 updated ticket_id=1 (owner user_id=1): status 'Open' -> 'Closed'
+2026-12-19 15:57:41,622 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=1 source=database (cached for 60.0s)
+2026-12-19 15:57:41,622 | INFO     | support_ticket_app.api | Cache invalidated: key=tickets:user:1
+2026-12-19 15:57:41,622 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=2 deleted ticket_id=1 (owner user_id=1)
+2026-12-19 15:57:41,622 | INFO     | support_ticket_app.api | Ticket deleted: ticket_id=1 by user_id=2
+2026-12-19 15:57:41,638 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=0 source=database (cached for 60.0s)
+2026-12-19 15:57:42,092 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:42,481 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:57:42,965 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=ben@example.com role=user
+2026-12-19 15:57:43,469 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user
+2026-12-19 15:57:43,489 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:57:43,523 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=2 user_id=2 category=Technical priority=Medium
+2026-12-19 15:57:43,540 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=1 source=database (cached for 60.0s)
+2026-12-19 15:57:43,573 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=database (cached for 60.0s)
+2026-12-19 15:57:43,599 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=1 source=cache
+2026-12-19 15:57:43,615 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=cache
+2026-12-19 15:57:43,638 | INFO     | support_ticket_app.api | Cache invalidated: key=tickets:user:2
+2026-12-19 15:57:43,638 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=3 user_id=2 category=Technical priority=Medium
+2026-12-19 15:57:43,681 | INFO     | support_ticket_app.api | Ticket retrieved: ticket_id=1 user_id=1
+2026-12-19 15:57:43,722 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=42 requested by user_id=1 (GET /tickets/42) [status=404]
+2026-12-19 15:57:43,748 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:57:43,773 | ERROR    | support_ticket_app.errors | Unexpected application exception during GET /tickets: RuntimeError [status=500]
+Traceback (most recent call last):
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\main.py", line 243, in list_tickets
+    tickets = repo.get_tickets_by_user(current_user.id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+RuntimeError: controlled failure from MagicMock
+2026-12-19 15:57:43,840 | ERROR    | support_ticket_app.errors | Database operation failed while creating ticket (OperationalError)
+2026-12-19 15:57:43,872 | ERROR    | support_ticket_app.errors | Database operation failed while retrieving tickets (OperationalError)
+2026-12-19 15:57:43,881 | ERROR    | support_ticket_app.errors | Database operation failed while retrieving tickets (OperationalError)
+2026-12-19 15:57:43,914 | ERROR    | support_ticket_app.errors | Unexpected application exception during PUT /tickets/1: RuntimeError [status=500]
+Traceback (most recent call last):
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\main.py", line 270, in update_ticket
+    ticket = repo.update_ticket(ticket, payload.model_dump(mode="json"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+RuntimeError: update exploded
+2026-12-19 15:57:43,931 | ERROR    | support_ticket_app.errors | Unexpected application exception during PATCH /tickets/1: RuntimeError [status=500]
+Traceback (most recent call last):
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\main.py", line 285, in patch_ticket
+    ticket = repo.update_ticket(ticket, changes)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\from_thread.py", line 272, in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\testclient.py", line 366, in run_app
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\main.py", line 270, in update_ticket
+    ticket = repo.update_ticket(ticket, payload.model_dump(mode="json"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+RuntimeError: update exploded
+2026-12-19 15:57:43,972 | ERROR    | support_ticket_app.errors | Unexpected application exception during DELETE /tickets/1: RuntimeError [status=500]
+Traceback (most recent call last):
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\main.py", line 300, in delete_ticket
+    repo.delete_ticket(ticket)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+RuntimeError: delete exploded
+2026-12-19 15:57:44,436 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:44,934 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:57:44,934 | ERROR    | support_ticket_app.errors | Database operation failed: GET /tickets (OperationalError) [status=500]
+2026-12-19 15:57:44,947 | ERROR    | support_ticket_app.errors | Database operation failed: POST /login (OperationalError) [status=500]
+2026-12-19 15:57:44,982 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=1 source=database (cached for 60.0s)
+2026-12-19 15:57:44,998 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=1 source=cache
+2026-12-19 15:57:45,016 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.user_id: Extra inputs are not permitted [status=422]
+2026-12-19 15:57:45,031 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:57:45,466 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:45,997 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:46,380 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:57:46,805 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:47,256 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:57:47,274 | INFO     | support_ticket_app.api | User dashboard viewed: user_id=1 total_tickets=0
+2026-12-19 15:57:47,660 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:48,084 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:57:48,095 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:57:48,539 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:48,997 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:57:49,407 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=ben@example.com role=user
+2026-12-19 15:57:49,798 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user
+2026-12-19 15:57:49,830 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:57:49,830 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=2 user_id=1 category=Technical priority=Medium
+2026-12-19 15:57:49,846 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=3 user_id=2 category=Technical priority=Medium
+2026-12-19 15:57:49,867 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=2 source=database (cached for 60.0s)
+2026-12-19 15:57:49,883 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=database (cached for 60.0s)
+2026-12-19 15:57:50,345 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:50,830 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:57:50,847 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:57:50,847 | INFO     | support_ticket_app.api | Ticket retrieved: ticket_id=1 user_id=1
+2026-12-19 15:57:51,248 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:51,689 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:57:51,706 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:57:51,728 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=1 method=PUT
+2026-12-19 15:57:51,739 | INFO     | support_ticket_app.api | Ticket retrieved: ticket_id=1 user_id=1
+2026-12-19 15:57:52,198 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:52,715 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:57:52,736 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:57:52,759 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=1 method=PATCH fields=['priority']
+2026-12-19 15:57:53,263 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:53,730 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:57:53,765 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:57:53,795 | INFO     | support_ticket_app.api | Ticket deleted: ticket_id=1 by user_id=1
+2026-12-19 15:57:53,816 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=1 requested by user_id=1 (GET /tickets/1) [status=404]
+2026-12-19 15:57:54,297 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:57:54,716 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:57:54,732 | INFO     | support_ticket_app.api | User logged out: user_id=1
+2026-12-19 15:57:54,766 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /dashboard without a valid session [status=401]
+2026-12-19 15:57:55,664 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=admin
+2026-12-19 15:57:56,493 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=admin
+2026-12-19 15:57:56,980 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=asha@example.com role=user
+2026-12-19 15:57:57,481 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user
+2026-12-19 15:57:57,481 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=2 category=Technical priority=Medium
+2026-12-19 15:57:57,516 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=2 user_id=2 category=Technical priority=Medium
+2026-12-19 15:57:57,530 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=2 (owner user_id=2): status 'Open' -> 'Resolved'
+2026-12-19 15:57:57,546 | INFO     | support_ticket_app.api | Admin dashboard viewed: administrator user_id=1
+2026-12-19 15:57:58,515 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=admin
+2026-12-19 15:57:59,094 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=asha@example.com role=user
+2026-12-19 15:57:59,546 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user
+2026-12-19 15:57:59,546 | INFO     | support_ticket_app.api | Admin retrieved all users: administrator user_id=1 count=2
+2026-12-19 15:58:00,497 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=admin
+2026-12-19 15:58:01,144 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=asha@example.com role=user
+2026-12-19 15:58:01,680 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user
+2026-12-19 15:58:02,148 | INFO     | support_ticket_app.api | User registered successfully: user_id=3 email=ben@example.com role=user
+2026-12-19 15:58:02,647 | INFO     | support_ticket_app.api | User logged in successfully: user_id=3 role=user
+2026-12-19 15:58:02,665 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=2 category=Technical priority=Medium
+2026-12-19 15:58:02,680 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=2 user_id=3 category=Technical priority=Medium
+2026-12-19 15:58:02,697 | INFO     | support_ticket_app.api | Admin retrieved all tickets: administrator user_id=1 count=2
+2026-12-19 15:58:03,530 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=admin
+2026-12-19 15:58:03,931 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=asha@example.com role=user
+2026-12-19 15:58:04,406 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user
+2026-12-19 15:58:04,422 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=2 category=Technical priority=Medium
+2026-12-19 15:58:04,447 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): status 'Open' -> 'In Progress'
+2026-12-19 15:58:05,566 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=admin
+2026-12-19 15:58:06,046 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=asha@example.com role=user
+2026-12-19 15:58:06,594 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user
+2026-12-19 15:58:06,613 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=2 category=Technical priority=Medium
+2026-12-19 15:58:06,621 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): priority 'Medium' -> 'High'
+2026-12-19 15:58:07,539 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=admin
+2026-12-19 15:58:08,082 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=asha@example.com role=user
+2026-12-19 15:58:08,531 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user
+2026-12-19 15:58:08,555 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=2 category=Technical priority=Medium
+2026-12-19 15:58:08,566 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 deleted ticket_id=1 (owner user_id=2)
+2026-12-19 15:58:08,566 | INFO     | support_ticket_app.api | Ticket deleted: ticket_id=1 by user_id=1
+2026-12-19 15:58:08,594 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=0 source=database (cached for 60.0s)
+2026-12-19 15:58:08,616 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.email: value is not a valid email address: An email address must have an @-sign. [status=422]
+2026-12-19 15:58:09,153 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:09,181 | WARNING  | support_ticket_app.errors | Registration failed: email already registered (email=asha@example.com) [status=409]
+2026-12-19 15:58:09,219 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.name: Field required [status=422]
+2026-12-19 15:58:09,228 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.name: String should have at least 1 character [status=422]
+2026-12-19 15:58:09,243 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.password: [REDACTED] should have at least 8 characters [status=422]
+2026-12-19 15:58:09,714 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:10,196 | WARNING  | support_ticket_app.errors | Invalid login credentials: wrong password for email=asha@example.com [status=401]
+2026-12-19 15:58:10,220 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /dashboard without a valid session [status=401]
+2026-12-19 15:58:10,700 | WARNING  | support_ticket_app.errors | Invalid login credentials: no account for email=unknown@example.com [status=401]
+2026-12-19 15:58:10,714 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /dashboard without a valid session [status=401]
+2026-12-19 15:58:11,242 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:11,730 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:11,739 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=1 role=user attempted administrator operation (GET /admin/dashboard) [status=403]
+2026-12-19 15:58:11,739 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=1 role=user attempted administrator operation (GET /admin/users) [status=403]
+2026-12-19 15:58:11,756 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=1 role=user attempted administrator operation (GET /admin/tickets) [status=403]
+2026-12-19 15:58:12,172 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:12,594 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:13,165 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=ben@example.com role=user
+2026-12-19 15:58:13,688 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user
+2026-12-19 15:58:13,715 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:58:13,730 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=2 attempted to access ticket_id=1 owned by user_id=1 (GET /tickets/1) [status=403]
+2026-12-19 15:58:13,767 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=2 attempted to access ticket_id=1 owned by user_id=1 (PUT /tickets/1) [status=403]
+2026-12-19 15:58:13,788 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=2 attempted to access ticket_id=1 owned by user_id=1 (PATCH /tickets/1) [status=403]
+2026-12-19 15:58:13,815 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=2 attempted to access ticket_id=1 owned by user_id=1 (DELETE /tickets/1) [status=403]
+2026-12-19 15:58:13,831 | INFO     | support_ticket_app.api | Ticket retrieved: ticket_id=1 user_id=1
+2026-12-19 15:58:14,277 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:14,881 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:14,897 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.title: Field required [status=422]
+2026-12-19 15:58:15,388 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:15,846 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:15,865 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.description: String should have at least 1 character [status=422]
+2026-12-19 15:58:16,280 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:16,722 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:16,754 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.priority: Input should be 'Low', 'Medium' or 'High' [status=422]
+2026-12-19 15:58:17,295 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:17,754 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:17,765 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=1 (GET /tickets/9999) [status=404]
+2026-12-19 15:58:18,216 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:18,730 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:18,748 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=1 (PUT /tickets/9999) [status=404]
+2026-12-19 15:58:18,766 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=1 (PATCH /tickets/9999) [status=404]
+2026-12-19 15:58:19,265 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:19,731 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:19,747 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=1 (DELETE /tickets/9999) [status=404]
+2026-12-19 15:58:20,241 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:20,784 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:20,805 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:58:20,824 | WARNING  | support_ticket_app.errors | Invalid request data: PUT /tickets/1 - body.category: Input should be 'Technical', 'Billing' or 'General' [status=422]
+2026-12-19 15:58:20,839 | WARNING  | support_ticket_app.errors | Invalid request data: PATCH /tickets/1 - body.category: Input should be 'Technical', 'Billing' or 'General' [status=422]
+2026-12-19 15:58:20,854 | INFO     | support_ticket_app.api | Ticket retrieved: ticket_id=1 user_id=1
+2026-12-19 15:58:21,396 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:22,004 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:22,031 | INFO     | support_ticket_app.api | User logged out: user_id=1
+2026-12-19 15:58:22,055 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /tickets without a valid session [status=401]
+2026-12-19 15:58:22,071 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /dashboard without a valid session [status=401]
+2026-12-19 15:58:22,096 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: POST /tickets without a valid session [status=401]
+2026-12-19 15:58:22,715 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:23,200 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:23,219 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:58:23,238 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=1 role=user attempted administrator operation (PATCH /admin/tickets/1) [status=403]
+2026-12-19 15:58:23,238 | INFO     | support_ticket_app.api | Ticket retrieved: ticket_id=1 user_id=1
+2026-12-19 15:58:23,265 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.role: Extra inputs are not permitted [status=422]
+2026-12-19 15:58:23,789 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:24,297 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:24,316 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:58:24,331 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=2 user_id=1 category=Technical priority=Medium
+2026-12-19 15:58:24,816 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:25,299 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:25,311 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.user_id: Extra inputs are not permitted [status=422]
+2026-12-19 15:58:25,314 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:58:25,780 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:26,188 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:26,219 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:58:26,233 | WARNING  | support_ticket_app.errors | Invalid request data: PATCH /tickets/1 - body: Value error, At least one field must be provided [status=422]
+2026-12-19 15:58:26,254 | WARNING  | support_ticket_app.errors | Invalid request data: PATCH /tickets/1 - body.status: Extra inputs are not permitted [status=422]
+2026-12-19 15:58:26,265 | WARNING  | support_ticket_app.errors | Invalid request data: PATCH /tickets/1 - body: Value error, Field(s) cannot be null: title [status=422]
+2026-12-19 15:58:27,053 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=admin
+2026-12-19 15:58:27,464 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=asha@example.com role=user
+2026-12-19 15:58:27,865 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user
+2026-12-19 15:58:27,896 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=2 category=Technical priority=Medium
+2026-12-19 15:58:27,912 | WARNING  | support_ticket_app.errors | Invalid request data: PATCH /admin/tickets/1 - body.status: Input should be 'Open', 'In Progress', 'Resolved' or 'Closed' [status=422]
+2026-12-19 15:58:27,921 | WARNING  | support_ticket_app.errors | Invalid request data: PATCH /admin/tickets/1 - body: Value error, At least one field must be provided [status=422]
+2026-12-19 15:58:27,921 | WARNING  | support_ticket_app.errors | Invalid request data: PATCH /admin/tickets/1 - body.title: Extra inputs are not permitted [status=422]
+2026-12-19 15:58:27,947 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): status 'Open' -> 'In Progress', priority 'Medium' -> 'High'
+2026-12-19 15:58:28,731 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=admin
+2026-12-19 15:58:28,746 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=1 role=admin attempted a normal-user-only operation (GET /dashboard) [status=403]
+2026-12-19 15:58:28,746 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=1 role=admin attempted a normal-user-only operation (POST /tickets) [status=403]
+2026-12-19 15:58:29,572 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=admin
+2026-12-19 15:58:30,023 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=asha@example.com role=user
+2026-12-19 15:58:30,495 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user
+2026-12-19 15:58:30,515 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=2 category=Technical priority=Medium
+2026-12-19 15:58:30,530 | INFO     | support_ticket_app.api | Ticket retrieved: ticket_id=1 user_id=1
+2026-12-19 15:58:30,566 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2) method=PUT
+2026-12-19 15:58:31,047 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:31,546 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:31,562 | WARNING  | support_ticket_app.errors | Invalid request data: GET /tickets/abc - path.ticket_id: Input should be a valid integer, unable to parse string as an integer [status=422]
+2026-12-19 15:58:31,582 | WARNING  | support_ticket_app.errors | Invalid request data: GET /tickets/0 - path.ticket_id: Input should be greater than or equal to 1 [status=422]
+2026-12-19 15:58:31,604 | WARNING  | support_ticket_app.errors | Invalid request data: GET /tickets/-5 - path.ticket_id: Input should be greater than or equal to 1 [status=422]
+2026-12-19 15:58:32,116 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:32,565 | WARNING  | support_ticket_app.errors | Login blocked: account is inactive (user_id=1) [status=403]
+2026-12-19 15:58:32,965 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:33,364 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:33,779 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=ben@example.com role=user
+2026-12-19 15:58:34,164 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user
+2026-12-19 15:58:34,164 | INFO     | support_ticket_app.api | User dashboard viewed: user_id=1 total_tickets=0
+2026-12-19 15:58:34,178 | INFO     | support_ticket_app.api | User dashboard viewed: user_id=2 total_tickets=0
+2026-12-19 15:58:34,198 | INFO     | support_ticket_app.api | User logged out: user_id=1
+2026-12-19 15:58:34,208 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /dashboard without a valid session [status=401]
+2026-12-19 15:58:34,223 | INFO     | support_ticket_app.api | User dashboard viewed: user_id=2 total_tickets=0
+2026-12-19 15:58:34,607 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:35,011 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:35,380 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=ben@example.com role=user
+2026-12-19 15:58:35,764 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user
+2026-12-19 15:58:36,519 | INFO     | support_ticket_app.api | User logged in successfully: user_id=3 role=admin
+2026-12-19 15:58:36,544 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:58:36,560 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=2 user_id=1 category=Technical priority=Medium
+2026-12-19 15:58:36,582 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=3 user_id=1 category=Technical priority=Medium
+2026-12-19 15:58:36,599 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=4 user_id=2 category=Technical priority=Medium
+2026-12-19 15:58:36,622 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=3 updated ticket_id=2 (owner user_id=1): status 'Open' -> 'In Progress'
+2026-12-19 15:58:36,642 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=3 updated ticket_id=3 (owner user_id=1): status 'Open' -> 'Resolved'
+2026-12-19 15:58:36,647 | INFO     | support_ticket_app.api | User dashboard viewed: user_id=1 total_tickets=3
+2026-12-19 15:58:44,554 | INFO     | support_ticket_app.api | Ticket retrieved: ticket_id=1 user_id=1
+2026-12-19 15:58:44,592 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=42 requested by user_id=1 (GET /tickets/42) [status=404]
+2026-12-19 15:58:44,622 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium
+2026-12-19 15:58:44,659 | ERROR    | support_ticket_app.errors | Unexpected application exception during GET /tickets: RuntimeError [status=500]
+Traceback (most recent call last):
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\main.py", line 243, in list_tickets
+    tickets = repo.get_tickets_by_user(current_user.id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+RuntimeError: controlled failure from MagicMock
+2026-12-19 15:58:44,698 | ERROR    | support_ticket_app.errors | Database operation failed while creating ticket (OperationalError)
+2026-12-19 15:58:44,722 | ERROR    | support_ticket_app.errors | Database operation failed while retrieving tickets (OperationalError)
+2026-12-19 15:58:44,738 | ERROR    | support_ticket_app.errors | Database operation failed while retrieving tickets (OperationalError)
+2026-12-19 15:58:44,765 | ERROR    | support_ticket_app.errors | Unexpected application exception during PUT /tickets/1: RuntimeError [status=500]
+Traceback (most recent call last):
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\main.py", line 270, in update_ticket
+    ticket = repo.update_ticket(ticket, payload.model_dump(mode="json"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+RuntimeError: update exploded
+2026-12-19 15:58:44,787 | ERROR    | support_ticket_app.errors | Unexpected application exception during PATCH /tickets/1: RuntimeError [status=500]
+Traceback (most recent call last):
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\main.py", line 285, in patch_ticket
+    ticket = repo.update_ticket(ticket, changes)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\from_thread.py", line 272, in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\testclient.py", line 366, in run_app
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\main.py", line 270, in update_ticket
+    ticket = repo.update_ticket(ticket, payload.model_dump(mode="json"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+RuntimeError: update exploded
+2026-12-19 15:58:44,842 | ERROR    | support_ticket_app.errors | Unexpected application exception during DELETE /tickets/1: RuntimeError [status=500]
+Traceback (most recent call last):
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\main.py", line 300, in delete_ticket
+    repo.delete_ticket(ticket)
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+RuntimeError: delete exploded
+2026-12-19 15:58:45,271 | INFO     | support_ticket_app.api | User registered successfully: user_id=1 email=asha@example.com role=user
+2026-12-19 15:58:45,614 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=user
+2026-12-19 15:58:45,621 | ERROR    | support_ticket_app.errors | Database operation failed: GET /tickets (OperationalError) [status=500]
+2026-12-19 15:58:45,638 | ERROR    | support_ticket_app.errors | Database operation failed: POST /login (OperationalError) [status=500]
+2026-12-19 15:58:45,658 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=1 source=database (cached for 60.0s)
+2026-12-19 15:58:45,665 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=1 count=1 source=cache
+2026-12-19 15:58:45,680 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.user_id: Extra inputs are not permitted [status=422]
+2026-12-19 15:58:45,688 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=1 category=Technical priority=Medium

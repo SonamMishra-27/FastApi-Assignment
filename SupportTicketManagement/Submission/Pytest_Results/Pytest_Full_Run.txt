@@ -1,27 +1,80 @@
+$ pytest -v tests
 ============================= test session starts =============================
 platform win32 -- Python 3.11.1, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Sonam\AppData\Local\Programs\Python\Python311\python.exe
-cachedir: .pytest_cache
 rootdir: C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement
 configfile: pytest.ini
-testpaths: tests
 plugins: anyio-4.16.0
-collecting ... collected 15 items
+collecting ... collected 69 items
 
-tests/test_logging_cache.py::test_cache_stores_and_distinguishes_users PASSED [  6%]
-tests/test_logging_cache.py::test_cache_invalidation_removes_entry PASSED [ 13%]
-tests/test_logging_cache.py::test_application_logger_writes_real_log PASSED [ 20%]
-tests/test_mocking.py::test_mock_get_success PASSED                      [ 26%]
-tests/test_mocking.py::test_mock_get_not_found PASSED                    [ 33%]
-tests/test_mocking.py::test_mock_post_success PASSED                     [ 40%]
-tests/test_mocking.py::test_mocked_exception PASSED                      [ 46%]
-tests/test_mocking.py::test_controlled_database_creation_failure PASSED  [ 53%]
-tests/test_mocking.py::test_controlled_retrieval_failure PASSED          [ 60%]
-tests/test_mocking.py::test_controlled_unexpected_exception PASSED       [ 66%]
-tests/test_tickets.py::test_p01_p10_normal_workflow PASSED               [ 73%]
-tests/test_tickets.py::test_negative_registration_and_login PASSED       [ 80%]
-tests/test_tickets.py::test_ticket_validation_and_not_found PASSED       [ 86%]
-tests/test_tickets.py::test_cross_user_and_admin_authorization PASSED    [ 93%]
-tests/test_tickets.py::test_admin_workflow PASSED                        [100%]
+tests/test_logging_cache.py::test_log_levels_for_success_and_failure_events PASSED [  1%]
+tests/test_logging_cache.py::test_logs_never_contain_passwords_hashes_or_secrets PASSED [  2%]
+tests/test_logging_cache.py::test_log_file_has_timestamps_and_levels PASSED [  4%]
+tests/test_logging_cache.py::test_validation_errors_do_not_echo_submitted_input PASSED [  5%]
+tests/test_logging_cache.py::test_unknown_route_is_logged_and_safe PASSED [  7%]
+tests/test_logging_cache.py::test_cache_hit_avoids_database PASSED       [  8%]
+tests/test_logging_cache.py::test_cache_invalidated_after_create_update_delete PASSED [ 10%]
+tests/test_logging_cache.py::test_admin_change_invalidates_owners_cache PASSED [ 11%]
+tests/test_logging_cache.py::test_cache_never_leaks_between_users PASSED [ 13%]
+tests/test_logging_cache.py::test_cache_entries_expire_after_ttl PASSED  [ 14%]
+tests/test_logging_cache.py::test_cached_value_cannot_be_mutated_from_outside PASSED [ 15%]
+tests/test_mocking.py::test_mock_1_get_ticket_success PASSED             [ 17%]
+tests/test_mocking.py::test_mock_2_get_ticket_not_found PASSED           [ 18%]
+tests/test_mocking.py::test_mock_3_create_ticket_success PASSED          [ 20%]
+tests/test_mocking.py::test_mock_4_E05_mocked_dependency_raises_exception PASSED [ 21%]
+tests/test_mocking.py::test_E01_database_failure_during_ticket_creation PASSED [ 23%]
+tests/test_mocking.py::test_E02_database_failure_during_ticket_retrieval PASSED [ 24%]
+tests/test_mocking.py::test_E03_unexpected_exception_during_ticket_update PASSED [ 26%]
+tests/test_mocking.py::test_E04_unexpected_exception_during_ticket_deletion PASSED [ 27%]
+tests/test_mocking.py::test_E06_database_session_dependency_fails PASSED [ 28%]
+tests/test_mocking.py::test_mock_caching_avoids_database_retrieval PASSED [ 30%]
+tests/test_mocking.py::test_mock_user_id_comes_from_session_not_body PASSED [ 31%]
+tests/test_tickets.py::test_P01_register_new_user PASSED                 [ 33%]
+tests/test_tickets.py::test_P02_login_valid_credentials PASSED           [ 34%]
+tests/test_tickets.py::test_P03_user_dashboard PASSED                    [ 36%]
+tests/test_tickets.py::test_P04_create_ticket PASSED                     [ 37%]
+tests/test_tickets.py::test_P05_retrieve_own_tickets_only PASSED         [ 39%]
+tests/test_tickets.py::test_P06_retrieve_individual_ticket PASSED        [ 40%]
+tests/test_tickets.py::test_P07_update_ticket_put PASSED                 [ 42%]
+tests/test_tickets.py::test_P08_patch_ticket_preserves_other_fields PASSED [ 43%]
+tests/test_tickets.py::test_P09_delete_own_ticket PASSED                 [ 44%]
+tests/test_tickets.py::test_P10_logout_clears_session PASSED             [ 46%]
+tests/test_tickets.py::test_P11_admin_login PASSED                       [ 47%]
+tests/test_tickets.py::test_P12_admin_dashboard PASSED                   [ 49%]
+tests/test_tickets.py::test_P13_admin_retrieves_all_users PASSED         [ 50%]
+tests/test_tickets.py::test_P14_admin_retrieves_all_tickets PASSED       [ 52%]
+tests/test_tickets.py::test_P15_admin_updates_status PASSED              [ 53%]
+tests/test_tickets.py::test_P16_admin_updates_priority PASSED            [ 55%]
+tests/test_tickets.py::test_P17_admin_deletes_ticket PASSED              [ 56%]
+tests/test_tickets.py::test_N01_register_invalid_email PASSED            [ 57%]
+tests/test_tickets.py::test_N02_register_duplicate_email PASSED          [ 59%]
+tests/test_tickets.py::test_N03_register_missing_mandatory_fields PASSED [ 60%]
+tests/test_tickets.py::test_N04_login_incorrect_password PASSED          [ 62%]
+tests/test_tickets.py::test_N05_login_unregistered_email PASSED          [ 63%]
+tests/test_tickets.py::test_N06_dashboard_without_login PASSED           [ 65%]
+tests/test_tickets.py::test_N07_admin_dashboard_as_normal_user PASSED    [ 66%]
+tests/test_tickets.py::test_N08_access_another_users_ticket PASSED       [ 68%]
+tests/test_tickets.py::test_N09_create_ticket_missing_title PASSED       [ 69%]
+tests/test_tickets.py::test_N10_create_ticket_empty_description PASSED   [ 71%]
+tests/test_tickets.py::test_N11_create_ticket_invalid_priority PASSED    [ 72%]
+tests/test_tickets.py::test_N12_retrieve_nonexistent_ticket PASSED       [ 73%]
+tests/test_tickets.py::test_N13_update_nonexistent_ticket PASSED         [ 75%]
+tests/test_tickets.py::test_N14_delete_nonexistent_ticket PASSED         [ 76%]
+tests/test_tickets.py::test_N15_update_ticket_invalid_category PASSED    [ 78%]
+tests/test_tickets.py::test_N16_protected_endpoint_after_logout PASSED   [ 79%]
+tests/test_tickets.py::test_N17_normal_user_admin_ticket_update PASSED   [ 81%]
+tests/test_tickets.py::test_N18_public_registration_cannot_assign_admin_role PASSED [ 82%]
+tests/test_tickets.py::test_database_has_exactly_two_tables PASSED       [ 84%]
+tests/test_tickets.py::test_one_to_many_relationship PASSED              [ 85%]
+tests/test_tickets.py::test_user_id_in_body_is_rejected_and_session_decides_owner PASSED [ 86%]
+tests/test_tickets.py::test_patch_rejects_empty_body_and_status_for_normal_user PASSED [ 88%]
+tests/test_tickets.py::test_admin_patch_validation PASSED                [ 89%]
+tests/test_tickets.py::test_admin_cannot_use_user_only_endpoints PASSED  [ 91%]
+tests/test_tickets.py::test_admin_can_view_and_update_any_ticket PASSED  [ 92%]
+tests/test_tickets.py::test_invalid_ticket_ids PASSED                    [ 94%]
+tests/test_tickets.py::test_inactive_account_cannot_login PASSED         [ 95%]
+tests/test_tickets.py::test_sessions_are_independent PASSED              [ 97%]
+tests/test_tickets.py::test_dashboard_counts_and_privacy PASSED          [ 98%]
+tests/test_tickets.py::test_swagger_ui_is_served_by_the_application PASSED [100%]
 
 ============================== warnings summary ===============================
 ..\..\..\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\testclient.py:1
@@ -29,4 +82,5 @@ tests/test_tickets.py::test_admin_workflow PASSED                        [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 15 passed, 1 warning in 41.98s ========================
+- generated xml file: C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\Submission\Pytest_Results\junit_results.xml -
+================== 69 passed, 1 warning in 66.79s (0:01:06) ===================

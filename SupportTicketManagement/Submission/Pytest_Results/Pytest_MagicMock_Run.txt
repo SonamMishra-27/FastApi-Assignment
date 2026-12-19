@@ -1,18 +1,22 @@
+$ pytest -v tests/test_mocking.py
 ============================= test session starts =============================
 platform win32 -- Python 3.11.1, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Sonam\AppData\Local\Programs\Python\Python311\python.exe
-cachedir: .pytest_cache
 rootdir: C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement
 configfile: pytest.ini
 plugins: anyio-4.16.0
-collecting ... collected 7 items
+collecting ... collected 11 items
 
-tests/test_mocking.py::test_mock_get_success PASSED                      [ 14%]
-tests/test_mocking.py::test_mock_get_not_found PASSED                    [ 28%]
-tests/test_mocking.py::test_mock_post_success PASSED                     [ 42%]
-tests/test_mocking.py::test_mocked_exception PASSED                      [ 57%]
-tests/test_mocking.py::test_controlled_database_creation_failure PASSED  [ 71%]
-tests/test_mocking.py::test_controlled_retrieval_failure PASSED          [ 85%]
-tests/test_mocking.py::test_controlled_unexpected_exception PASSED       [100%]
+tests/test_mocking.py::test_mock_1_get_ticket_success PASSED             [  9%]
+tests/test_mocking.py::test_mock_2_get_ticket_not_found PASSED           [ 18%]
+tests/test_mocking.py::test_mock_3_create_ticket_success PASSED          [ 27%]
+tests/test_mocking.py::test_mock_4_E05_mocked_dependency_raises_exception PASSED [ 36%]
+tests/test_mocking.py::test_E01_database_failure_during_ticket_creation PASSED [ 45%]
+tests/test_mocking.py::test_E02_database_failure_during_ticket_retrieval PASSED [ 54%]
+tests/test_mocking.py::test_E03_unexpected_exception_during_ticket_update PASSED [ 63%]
+tests/test_mocking.py::test_E04_unexpected_exception_during_ticket_deletion PASSED [ 72%]
+tests/test_mocking.py::test_E06_database_session_dependency_fails PASSED [ 81%]
+tests/test_mocking.py::test_mock_caching_avoids_database_retrieval PASSED [ 90%]
+tests/test_mocking.py::test_mock_user_id_comes_from_session_not_body PASSED [100%]
 
 ============================== warnings summary ===============================
 ..\..\..\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\testclient.py:1
@@ -20,4 +24,4 @@ tests/test_mocking.py::test_controlled_unexpected_exception PASSED       [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 7 passed, 1 warning in 17.12s ========================
+======================== 11 passed, 1 warning in 1.22s ========================

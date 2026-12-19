@@ -1,0 +1,1293 @@
+{
+  "results": [
+    {
+      "id": "N06",
+      "folder": "Negative",
+      "title": "Access dashboard without login",
+      "method": "GET",
+      "path": "/dashboard",
+      "request_body": null,
+      "expected": 401,
+      "actual": 401,
+      "status_ok": true,
+      "screenshot": "Negative/N06_DashboardWithoutLogin.png",
+      "log_expect": [
+        "WARNING",
+        "Unauthorized access attempt"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:05,959 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /dashboard without a valid session [status=401]",
+      "log_lines": [
+        "2026-12-19 07:40:05,959 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /dashboard without a valid session [status=401]"
+      ]
+    },
+    {
+      "id": "P01",
+      "folder": "Positive",
+      "title": "Register a new normal user",
+      "method": "POST",
+      "path": "/register",
+      "request_body": {
+        "name": "Asha Rao",
+        "email": "asha@example.com",
+        "password": "Support@123"
+      },
+      "expected": 201,
+      "actual": 201,
+      "status_ok": true,
+      "screenshot": "Positive/P01_Register.png",
+      "log_expect": [
+        "INFO",
+        "User registered successfully"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:09,181 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=asha@example.com role=user",
+      "log_lines": [
+        "2026-12-19 07:40:09,181 | INFO     | support_ticket_app.api | User registered successfully: user_id=2 email=asha@example.com role=user"
+      ]
+    },
+    {
+      "id": "N01",
+      "folder": "Negative",
+      "title": "Register with invalid email",
+      "method": "POST",
+      "path": "/register",
+      "request_body": {
+        "name": "Asha Rao",
+        "email": "asha.example.com",
+        "password": "Support@123"
+      },
+      "expected": 422,
+      "actual": 422,
+      "status_ok": true,
+      "screenshot": "Negative/N01_InvalidEmail.png",
+      "log_expect": [
+        "WARNING",
+        "Invalid request data"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:11,373 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.email: value is not a valid email address: An email address must have an @-sign. [status=422]",
+      "log_lines": [
+        "2026-12-19 07:40:11,373 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.email: value is not a valid email address: An email address must have an @-sign. [status=422]"
+      ]
+    },
+    {
+      "id": "N02",
+      "folder": "Negative",
+      "title": "Register with duplicate email",
+      "method": "POST",
+      "path": "/register",
+      "request_body": {
+        "name": "Asha Rao",
+        "email": "asha@example.com",
+        "password": "Support@123"
+      },
+      "expected": 409,
+      "actual": 409,
+      "status_ok": true,
+      "screenshot": "Negative/N02_DuplicateEmail.png",
+      "log_expect": [
+        "WARNING",
+        "Registration failed: email already registered"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:13,405 | WARNING  | support_ticket_app.errors | Registration failed: email already registered (email=asha@example.com) [status=409]",
+      "log_lines": [
+        "2026-12-19 07:40:13,405 | WARNING  | support_ticket_app.errors | Registration failed: email already registered (email=asha@example.com) [status=409]"
+      ]
+    },
+    {
+      "id": "N03",
+      "folder": "Negative",
+      "title": "Register without mandatory fields (name missing)",
+      "method": "POST",
+      "path": "/register",
+      "request_body": {
+        "email": "asha@example.com",
+        "password": "Support@123"
+      },
+      "expected": 422,
+      "actual": 422,
+      "status_ok": true,
+      "screenshot": "Negative/N03_MissingFields.png",
+      "log_expect": [
+        "WARNING",
+        "Invalid request data"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:15,425 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.name: Field required [status=422]",
+      "log_lines": [
+        "2026-12-19 07:40:15,425 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.name: Field required [status=422]"
+      ]
+    },
+    {
+      "id": "N18",
+      "folder": "Negative",
+      "title": "Public registration tries to assign admin role",
+      "method": "POST",
+      "path": "/register",
+      "request_body": {
+        "name": "Mallory",
+        "email": "mallory@example.com",
+        "password": "Support@123",
+        "role": "admin"
+      },
+      "expected": 422,
+      "actual": 422,
+      "status_ok": true,
+      "screenshot": "Negative/N18_AdminRoleViaRegistration.png",
+      "log_expect": [
+        "WARNING",
+        "body.role"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:17,389 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.role: Extra inputs are not permitted [status=422]",
+      "log_lines": [
+        "2026-12-19 07:40:17,389 | WARNING  | support_ticket_app.errors | Invalid request data: POST /register - body.role: Extra inputs are not permitted [status=422]"
+      ]
+    },
+    {
+      "id": "N04",
+      "folder": "Negative",
+      "title": "Login with incorrect password",
+      "method": "POST",
+      "path": "/login",
+      "request_body": {
+        "email": "asha@example.com",
+        "password": "WrongPassword"
+      },
+      "expected": 401,
+      "actual": 401,
+      "status_ok": true,
+      "screenshot": "Negative/N04_IncorrectPassword.png",
+      "log_expect": [
+        "WARNING",
+        "Invalid login credentials"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:19,881 | WARNING  | support_ticket_app.errors | Invalid login credentials: wrong password for email=asha@example.com [status=401]",
+      "log_lines": [
+        "2026-12-19 07:40:19,881 | WARNING  | support_ticket_app.errors | Invalid login credentials: wrong password for email=asha@example.com [status=401]"
+      ]
+    },
+    {
+      "id": "N05",
+      "folder": "Negative",
+      "title": "Login with unregistered email",
+      "method": "POST",
+      "path": "/login",
+      "request_body": {
+        "email": "unknown@example.com",
+        "password": "Support@123"
+      },
+      "expected": 401,
+      "actual": 401,
+      "status_ok": true,
+      "screenshot": "Negative/N05_UnregisteredEmail.png",
+      "log_expect": [
+        "WARNING",
+        "Invalid login credentials"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:22,280 | WARNING  | support_ticket_app.errors | Invalid login credentials: no account for email=unknown@example.com [status=401]",
+      "log_lines": [
+        "2026-12-19 07:40:22,280 | WARNING  | support_ticket_app.errors | Invalid login credentials: no account for email=unknown@example.com [status=401]"
+      ]
+    },
+    {
+      "id": "P02",
+      "folder": "Positive",
+      "title": "Login using valid credentials (session created)",
+      "method": "POST",
+      "path": "/login",
+      "request_body": {
+        "email": "asha@example.com",
+        "password": "Support@123"
+      },
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Positive/P02_Login.png",
+      "log_expect": [
+        "INFO",
+        "User logged in successfully"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:24,978 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user",
+      "log_lines": [
+        "2026-12-19 07:40:24,978 | INFO     | support_ticket_app.api | User logged in successfully: user_id=2 role=user"
+      ]
+    },
+    {
+      "id": "P03",
+      "folder": "Positive",
+      "title": "Access user dashboard (session cookie sent)",
+      "method": "GET",
+      "path": "/dashboard",
+      "request_body": null,
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Positive/P03_UserDashboard.png",
+      "log_expect": [
+        "INFO",
+        "User dashboard viewed"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:27,074 | INFO     | support_ticket_app.api | User dashboard viewed: user_id=2 total_tickets=0",
+      "log_lines": [
+        "2026-12-19 07:40:27,074 | INFO     | support_ticket_app.api | User dashboard viewed: user_id=2 total_tickets=0"
+      ]
+    },
+    {
+      "id": "P04",
+      "folder": "Positive",
+      "title": "Create a support ticket",
+      "method": "POST",
+      "path": "/tickets",
+      "request_body": {
+        "title": "Unable to access email",
+        "description": "The email application displays an access error.",
+        "category": "Technical",
+        "priority": "Medium"
+      },
+      "expected": 201,
+      "actual": 201,
+      "status_ok": true,
+      "screenshot": "Positive/P04_CreateTicket.png",
+      "log_expect": [
+        "INFO",
+        "Ticket created successfully"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:29,488 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=2 category=Technical priority=Medium",
+      "log_lines": [
+        "2026-12-19 07:40:29,488 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=1 user_id=2 category=Technical priority=Medium"
+      ]
+    },
+    {
+      "id": "A01",
+      "folder": "Additional",
+      "title": "user_id in request body is rejected (ownership from session)",
+      "method": "POST",
+      "path": "/tickets",
+      "request_body": {
+        "title": "Unable to access email",
+        "description": "The email application displays an access error.",
+        "category": "Technical",
+        "priority": "Medium",
+        "user_id": 99
+      },
+      "expected": 422,
+      "actual": 422,
+      "status_ok": true,
+      "screenshot": "Additional/A01_UserIdInBodyRejected.png",
+      "log_expect": [
+        "WARNING",
+        "body.user_id"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:31,671 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.user_id: Extra inputs are not permitted [status=422]",
+      "log_lines": [
+        "2026-12-19 07:40:31,671 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.user_id: Extra inputs are not permitted [status=422]"
+      ]
+    },
+    {
+      "id": "N09",
+      "folder": "Negative",
+      "title": "Create ticket with missing title",
+      "method": "POST",
+      "path": "/tickets",
+      "request_body": {
+        "description": "The email application displays an access error.",
+        "category": "Technical",
+        "priority": "Medium"
+      },
+      "expected": 422,
+      "actual": 422,
+      "status_ok": true,
+      "screenshot": "Negative/N09_MissingTitle.png",
+      "log_expect": [
+        "WARNING",
+        "body.title"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:33,879 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.title: Field required [status=422]",
+      "log_lines": [
+        "2026-12-19 07:40:33,879 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.title: Field required [status=422]"
+      ]
+    },
+    {
+      "id": "N10",
+      "folder": "Negative",
+      "title": "Create ticket with empty description",
+      "method": "POST",
+      "path": "/tickets",
+      "request_body": {
+        "title": "Unable to access email",
+        "description": "",
+        "category": "Technical",
+        "priority": "Medium"
+      },
+      "expected": 422,
+      "actual": 422,
+      "status_ok": true,
+      "screenshot": "Negative/N10_EmptyDescription.png",
+      "log_expect": [
+        "WARNING",
+        "body.description"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:36,073 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.description: String should have at least 1 character [status=422]",
+      "log_lines": [
+        "2026-12-19 07:40:36,073 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.description: String should have at least 1 character [status=422]"
+      ]
+    },
+    {
+      "id": "N11",
+      "folder": "Negative",
+      "title": "Create ticket with invalid priority",
+      "method": "POST",
+      "path": "/tickets",
+      "request_body": {
+        "title": "Unable to access email",
+        "description": "The email application displays an access error.",
+        "category": "Technical",
+        "priority": "Urgent"
+      },
+      "expected": 422,
+      "actual": 422,
+      "status_ok": true,
+      "screenshot": "Negative/N11_InvalidPriority.png",
+      "log_expect": [
+        "WARNING",
+        "body.priority"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:38,361 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.priority: Input should be 'Low', 'Medium' or 'High' [status=422]",
+      "log_lines": [
+        "2026-12-19 07:40:38,361 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.priority: Input should be 'Low', 'Medium' or 'High' [status=422]"
+      ]
+    },
+    {
+      "id": "A02",
+      "folder": "Additional",
+      "title": "Create ticket with invalid category",
+      "method": "POST",
+      "path": "/tickets",
+      "request_body": {
+        "title": "Invoice question",
+        "description": "Please explain the invoice.",
+        "category": "Accounts",
+        "priority": "Low"
+      },
+      "expected": 422,
+      "actual": 422,
+      "status_ok": true,
+      "screenshot": "Additional/A02_InvalidCategoryOnCreate.png",
+      "log_expect": [
+        "WARNING",
+        "body.category"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:40,557 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.category: Input should be 'Technical', 'Billing' or 'General' [status=422]",
+      "log_lines": [
+        "2026-12-19 07:40:40,557 | WARNING  | support_ticket_app.errors | Invalid request data: POST /tickets - body.category: Input should be 'Technical', 'Billing' or 'General' [status=422]"
+      ]
+    },
+    {
+      "id": "P05",
+      "folder": "Positive",
+      "title": "Retrieve all personal tickets (database, then cached)",
+      "method": "GET",
+      "path": "/tickets",
+      "request_body": null,
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Positive/P05_RetrieveTickets.png",
+      "log_expect": [
+        "INFO",
+        "source=database"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:42,742 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=database (cached for 60.0s)",
+      "log_lines": [
+        "2026-12-19 07:40:42,742 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=database (cached for 60.0s)"
+      ]
+    },
+    {
+      "id": "A03",
+      "folder": "Additional",
+      "title": "Second GET /tickets is served from the in-memory cache",
+      "method": "GET",
+      "path": "/tickets",
+      "request_body": null,
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Additional/A03_CacheHit.png",
+      "log_expect": [
+        "INFO",
+        "source=cache"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:44,790 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=cache",
+      "log_lines": [
+        "2026-12-19 07:40:44,790 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=cache"
+      ]
+    },
+    {
+      "id": "P06",
+      "folder": "Positive",
+      "title": "Retrieve individual ticket",
+      "method": "GET",
+      "path": "/tickets/1",
+      "request_body": null,
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Positive/P06_RetrieveTicket.png",
+      "log_expect": [
+        "INFO",
+        "Ticket retrieved"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:46,964 | INFO     | support_ticket_app.api | Ticket retrieved: ticket_id=1 user_id=2",
+      "log_lines": [
+        "2026-12-19 07:40:46,964 | INFO     | support_ticket_app.api | Ticket retrieved: ticket_id=1 user_id=2"
+      ]
+    },
+    {
+      "id": "P07",
+      "folder": "Positive",
+      "title": "Update ticket using PUT",
+      "method": "PUT",
+      "path": "/tickets/1",
+      "request_body": {
+        "title": "Unable to access email",
+        "description": "The issue still occurs after restarting.",
+        "category": "Technical",
+        "priority": "High"
+      },
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Positive/P07_UpdateTicketPUT.png",
+      "log_expect": [
+        "INFO",
+        "method=PUT"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:49,633 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=2 method=PUT",
+      "log_lines": [
+        "2026-12-19 07:40:49,632 | INFO     | support_ticket_app.api | Cache invalidated: key=tickets:user:2",
+        "2026-12-19 07:40:49,633 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=2 method=PUT"
+      ]
+    },
+    {
+      "id": "A04",
+      "folder": "Additional",
+      "title": "Cache invalidated after update: GET /tickets reads the database again",
+      "method": "GET",
+      "path": "/tickets",
+      "request_body": null,
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Additional/A04_CacheInvalidatedAfterUpdate.png",
+      "log_expect": [
+        "INFO",
+        "source=database"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:51,823 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=database (cached for 60.0s)",
+      "log_lines": [
+        "2026-12-19 07:40:51,823 | INFO     | support_ticket_app.api | Tickets retrieved: user_id=2 count=1 source=database (cached for 60.0s)"
+      ]
+    },
+    {
+      "id": "N15",
+      "folder": "Negative",
+      "title": "Update ticket with invalid category (PUT)",
+      "method": "PUT",
+      "path": "/tickets/1",
+      "request_body": {
+        "title": "Unable to access email",
+        "description": "Retry",
+        "category": "Accounts",
+        "priority": "High"
+      },
+      "expected": 422,
+      "actual": 422,
+      "status_ok": true,
+      "screenshot": "Negative/N15_InvalidCategoryUpdate.png",
+      "log_expect": [
+        "WARNING",
+        "body.category"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:54,487 | WARNING  | support_ticket_app.errors | Invalid request data: PUT /tickets/1 - body.category: Input should be 'Technical', 'Billing' or 'General' [status=422]",
+      "log_lines": [
+        "2026-12-19 07:40:54,487 | WARNING  | support_ticket_app.errors | Invalid request data: PUT /tickets/1 - body.category: Input should be 'Technical', 'Billing' or 'General' [status=422]"
+      ]
+    },
+    {
+      "id": "P08",
+      "folder": "Positive",
+      "title": "Partially update ticket using PATCH (only priority)",
+      "method": "PATCH",
+      "path": "/tickets/1",
+      "request_body": {
+        "priority": "Medium"
+      },
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Positive/P08_PatchTicket.png",
+      "log_expect": [
+        "INFO",
+        "method=PATCH"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:40:57,408 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=2 method=PATCH fields=['priority']",
+      "log_lines": [
+        "2026-12-19 07:40:57,408 | INFO     | support_ticket_app.api | Cache invalidated: key=tickets:user:2",
+        "2026-12-19 07:40:57,408 | INFO     | support_ticket_app.api | Ticket updated successfully: ticket_id=1 by user_id=2 method=PATCH fields=['priority']"
+      ]
+    },
+    {
+      "id": "N12",
+      "folder": "Negative",
+      "title": "Retrieve a non-existing ticket",
+      "method": "GET",
+      "path": "/tickets/9999",
+      "request_body": null,
+      "expected": 404,
+      "actual": 404,
+      "status_ok": true,
+      "screenshot": "Negative/N12_GetNonExistingTicket.png",
+      "log_expect": [
+        "WARNING",
+        "Ticket not found"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:00,380 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (GET /tickets/9999) [status=404]",
+      "log_lines": [
+        "2026-12-19 07:41:00,380 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (GET /tickets/9999) [status=404]"
+      ]
+    },
+    {
+      "id": "N13",
+      "folder": "Negative",
+      "title": "Update a non-existing ticket",
+      "method": "PUT",
+      "path": "/tickets/9999",
+      "request_body": {
+        "title": "Unable to access email",
+        "description": "The email application displays an access error.",
+        "category": "Technical",
+        "priority": "Medium"
+      },
+      "expected": 404,
+      "actual": 404,
+      "status_ok": true,
+      "screenshot": "Negative/N13_UpdateNonExistingTicket.png",
+      "log_expect": [
+        "WARNING",
+        "Ticket not found"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:02,836 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (PUT /tickets/9999) [status=404]",
+      "log_lines": [
+        "2026-12-19 07:41:02,836 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (PUT /tickets/9999) [status=404]"
+      ]
+    },
+    {
+      "id": "N14",
+      "folder": "Negative",
+      "title": "Delete a non-existing ticket",
+      "method": "DELETE",
+      "path": "/tickets/9999",
+      "request_body": null,
+      "expected": 404,
+      "actual": 404,
+      "status_ok": true,
+      "screenshot": "Negative/N14_DeleteNonExistingTicket.png",
+      "log_expect": [
+        "WARNING",
+        "Ticket not found"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:05,085 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (DELETE /tickets/9999) [status=404]",
+      "log_lines": [
+        "2026-12-19 07:41:05,085 | WARNING  | support_ticket_app.errors | Ticket not found: ticket_id=9999 requested by user_id=2 (DELETE /tickets/9999) [status=404]"
+      ]
+    },
+    {
+      "id": "A05",
+      "folder": "Additional",
+      "title": "Register a second normal user (Ben)",
+      "method": "POST",
+      "path": "/register",
+      "request_body": {
+        "name": "Ben Iyer",
+        "email": "ben@example.com",
+        "password": "Support@123"
+      },
+      "expected": 201,
+      "actual": 201,
+      "status_ok": true,
+      "screenshot": "Additional/A05_RegisterSecondUser.png",
+      "log_expect": [
+        "INFO",
+        "User registered successfully"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:08,256 | INFO     | support_ticket_app.api | User registered successfully: user_id=3 email=ben@example.com role=user",
+      "log_lines": [
+        "2026-12-19 07:41:08,256 | INFO     | support_ticket_app.api | User registered successfully: user_id=3 email=ben@example.com role=user"
+      ]
+    },
+    {
+      "id": "A06",
+      "folder": "Additional",
+      "title": "Login as the second normal user",
+      "method": "POST",
+      "path": "/login",
+      "request_body": {
+        "email": "ben@example.com",
+        "password": "Support@123"
+      },
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Additional/A06_LoginSecondUser.png",
+      "log_expect": [
+        "INFO",
+        "User logged in successfully"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:10,808 | INFO     | support_ticket_app.api | User logged in successfully: user_id=3 role=user",
+      "log_lines": [
+        "2026-12-19 07:41:10,808 | INFO     | support_ticket_app.api | User logged in successfully: user_id=3 role=user"
+      ]
+    },
+    {
+      "id": "N08",
+      "folder": "Negative",
+      "title": "Access another user's ticket (policy: 403 Forbidden)",
+      "method": "GET",
+      "path": "/tickets/1",
+      "request_body": null,
+      "expected": 403,
+      "actual": 403,
+      "status_ok": true,
+      "screenshot": "Negative/N08_AccessOtherUsersTicket.png",
+      "log_expect": [
+        "WARNING",
+        "Forbidden access"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:12,918 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=3 attempted to access ticket_id=1 owned by user_id=2 (GET /tickets/1) [status=403]",
+      "log_lines": [
+        "2026-12-19 07:41:12,918 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=3 attempted to access ticket_id=1 owned by user_id=2 (GET /tickets/1) [status=403]"
+      ]
+    },
+    {
+      "id": "A07",
+      "folder": "Additional",
+      "title": "Delete another user's ticket is forbidden",
+      "method": "DELETE",
+      "path": "/tickets/1",
+      "request_body": null,
+      "expected": 403,
+      "actual": 403,
+      "status_ok": true,
+      "screenshot": "Additional/A07_DeleteOtherUsersTicket.png",
+      "log_expect": [
+        "WARNING",
+        "Forbidden access"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:15,215 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=3 attempted to access ticket_id=1 owned by user_id=2 (DELETE /tickets/1) [status=403]",
+      "log_lines": [
+        "2026-12-19 07:41:15,215 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=3 attempted to access ticket_id=1 owned by user_id=2 (DELETE /tickets/1) [status=403]"
+      ]
+    },
+    {
+      "id": "N07",
+      "folder": "Negative",
+      "title": "Access admin dashboard as normal user",
+      "method": "GET",
+      "path": "/admin/dashboard",
+      "request_body": null,
+      "expected": 403,
+      "actual": 403,
+      "status_ok": true,
+      "screenshot": "Negative/N07_AdminDashboardAsUser.png",
+      "log_expect": [
+        "WARNING",
+        "Forbidden access"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:17,425 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=2 role=user attempted administrator operation (GET /admin/dashboard) [status=403]",
+      "log_lines": [
+        "2026-12-19 07:41:17,425 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=2 role=user attempted administrator operation (GET /admin/dashboard) [status=403]"
+      ]
+    },
+    {
+      "id": "N17",
+      "folder": "Negative",
+      "title": "Normal user attempts administrator ticket update",
+      "method": "PATCH",
+      "path": "/admin/tickets/1",
+      "request_body": {
+        "status": "Closed"
+      },
+      "expected": 403,
+      "actual": 403,
+      "status_ok": true,
+      "screenshot": "Negative/N17_AdminTicketUpdateAsUser.png",
+      "log_expect": [
+        "WARNING",
+        "Forbidden access"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:19,500 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=2 role=user attempted administrator operation (PATCH /admin/tickets/1) [status=403]",
+      "log_lines": [
+        "2026-12-19 07:41:19,500 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=2 role=user attempted administrator operation (PATCH /admin/tickets/1) [status=403]"
+      ]
+    },
+    {
+      "id": "A08",
+      "folder": "Additional",
+      "title": "Create a second ticket (to be deleted by its owner)",
+      "method": "POST",
+      "path": "/tickets",
+      "request_body": {
+        "title": "Invoice question",
+        "description": "Please explain the invoice.",
+        "category": "Billing",
+        "priority": "Low"
+      },
+      "expected": 201,
+      "actual": 201,
+      "status_ok": true,
+      "screenshot": "Additional/A08_CreateSecondTicket.png",
+      "log_expect": [
+        "INFO",
+        "Ticket created successfully"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:21,561 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=2 user_id=2 category=Billing priority=Low",
+      "log_lines": [
+        "2026-12-19 07:41:21,561 | INFO     | support_ticket_app.api | Ticket created successfully: ticket_id=2 user_id=2 category=Billing priority=Low"
+      ]
+    },
+    {
+      "id": "P09",
+      "folder": "Positive",
+      "title": "Delete own ticket",
+      "method": "DELETE",
+      "path": "/tickets/2",
+      "request_body": null,
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Positive/P09_DeleteOwnTicket.png",
+      "log_expect": [
+        "INFO",
+        "Ticket deleted"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:23,672 | INFO     | support_ticket_app.api | Ticket deleted: ticket_id=2 by user_id=2",
+      "log_lines": [
+        "2026-12-19 07:41:23,672 | INFO     | support_ticket_app.api | Ticket deleted: ticket_id=2 by user_id=2"
+      ]
+    },
+    {
+      "id": "P10",
+      "folder": "Positive",
+      "title": "Logout (session cleared)",
+      "method": "POST",
+      "path": "/logout",
+      "request_body": null,
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Positive/P10_Logout.png",
+      "log_expect": [
+        "INFO",
+        "User logged out"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:25,843 | INFO     | support_ticket_app.api | User logged out: user_id=2",
+      "log_lines": [
+        "2026-12-19 07:41:25,843 | INFO     | support_ticket_app.api | User logged out: user_id=2"
+      ]
+    },
+    {
+      "id": "N16",
+      "folder": "Negative",
+      "title": "Access protected endpoint after logout",
+      "method": "GET",
+      "path": "/tickets",
+      "request_body": null,
+      "expected": 401,
+      "actual": 401,
+      "status_ok": true,
+      "screenshot": "Negative/N16_AccessAfterLogout.png",
+      "log_expect": [
+        "WARNING",
+        "Unauthorized access attempt"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:28,118 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /tickets without a valid session [status=401]",
+      "log_lines": [
+        "2026-12-19 07:41:28,118 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /tickets without a valid session [status=401]"
+      ]
+    },
+    {
+      "id": "P11",
+      "folder": "Positive",
+      "title": "Administrator login (admin session created)",
+      "method": "POST",
+      "path": "/login",
+      "request_body": {
+        "email": "admin@example.com",
+        "password": "Admin@12345"
+      },
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Positive/P11_AdminLogin.png",
+      "log_expect": [
+        "INFO",
+        "User logged in successfully"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:31,748 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=admin",
+      "log_lines": [
+        "2026-12-19 07:41:31,748 | INFO     | support_ticket_app.api | User logged in successfully: user_id=1 role=admin"
+      ]
+    },
+    {
+      "id": "P12",
+      "folder": "Positive",
+      "title": "Access admin dashboard",
+      "method": "GET",
+      "path": "/admin/dashboard",
+      "request_body": null,
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Positive/P12_AdminDashboard.png",
+      "log_expect": [
+        "INFO",
+        "Admin dashboard viewed"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:34,306 | INFO     | support_ticket_app.api | Admin dashboard viewed: administrator user_id=1",
+      "log_lines": [
+        "2026-12-19 07:41:34,306 | INFO     | support_ticket_app.api | Admin dashboard viewed: administrator user_id=1"
+      ]
+    },
+    {
+      "id": "P13",
+      "folder": "Positive",
+      "title": "Retrieve all registered users",
+      "method": "GET",
+      "path": "/admin/users",
+      "request_body": null,
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Positive/P13_AdminAllUsers.png",
+      "log_expect": [
+        "INFO",
+        "Admin retrieved all users"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:36,176 | INFO     | support_ticket_app.api | Admin retrieved all users: administrator user_id=1 count=3",
+      "log_lines": [
+        "2026-12-19 07:41:36,176 | INFO     | support_ticket_app.api | Admin retrieved all users: administrator user_id=1 count=3"
+      ]
+    },
+    {
+      "id": "P14",
+      "folder": "Positive",
+      "title": "Retrieve all tickets",
+      "method": "GET",
+      "path": "/admin/tickets",
+      "request_body": null,
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Positive/P14_AdminAllTickets.png",
+      "log_expect": [
+        "INFO",
+        "Admin retrieved all tickets"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:38,170 | INFO     | support_ticket_app.api | Admin retrieved all tickets: administrator user_id=1 count=1",
+      "log_lines": [
+        "2026-12-19 07:41:38,170 | INFO     | support_ticket_app.api | Admin retrieved all tickets: administrator user_id=1 count=1"
+      ]
+    },
+    {
+      "id": "P15",
+      "folder": "Positive",
+      "title": "Administrator updates ticket status",
+      "method": "PATCH",
+      "path": "/admin/tickets/1",
+      "request_body": {
+        "status": "In Progress"
+      },
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Positive/P15_AdminUpdateStatus.png",
+      "log_expect": [
+        "INFO",
+        "Admin activity"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:40,446 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): status 'Open' -> 'In Progress'",
+      "log_lines": [
+        "2026-12-19 07:41:40,446 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): status 'Open' -> 'In Progress'"
+      ]
+    },
+    {
+      "id": "P16",
+      "folder": "Positive",
+      "title": "Administrator updates priority",
+      "method": "PATCH",
+      "path": "/admin/tickets/1",
+      "request_body": {
+        "priority": "Low"
+      },
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Positive/P16_AdminUpdatePriority.png",
+      "log_expect": [
+        "INFO",
+        "Admin activity"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:42,953 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): priority 'Medium' -> 'Low'",
+      "log_lines": [
+        "2026-12-19 07:41:42,953 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): priority 'Medium' -> 'Low'"
+      ]
+    },
+    {
+      "id": "A09",
+      "folder": "Additional",
+      "title": "Administrator updates status and priority together",
+      "method": "PATCH",
+      "path": "/admin/tickets/1",
+      "request_body": {
+        "status": "In Progress",
+        "priority": "High"
+      },
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Additional/A09_AdminUpdateStatusAndPriority.png",
+      "log_expect": [
+        "INFO",
+        "Admin activity"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:45,788 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): status 'In Progress' -> 'In Progress', priority 'Low' -> 'High'",
+      "log_lines": [
+        "2026-12-19 07:41:45,788 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): status 'In Progress' -> 'In Progress', priority 'Low' -> 'High'"
+      ]
+    },
+    {
+      "id": "A10",
+      "folder": "Additional",
+      "title": "Administrator cannot create tickets (role matrix)",
+      "method": "POST",
+      "path": "/tickets",
+      "request_body": {
+        "title": "Unable to access email",
+        "description": "The email application displays an access error.",
+        "category": "Technical",
+        "priority": "Medium"
+      },
+      "expected": 403,
+      "actual": 403,
+      "status_ok": true,
+      "screenshot": "Additional/A10_AdminCannotCreateTicket.png",
+      "log_expect": [
+        "WARNING",
+        "Forbidden access"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:48,021 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=1 role=admin attempted a normal-user-only operation (POST /tickets) [status=403]",
+      "log_lines": [
+        "2026-12-19 07:41:48,021 | WARNING  | support_ticket_app.errors | Forbidden access: user_id=1 role=admin attempted a normal-user-only operation (POST /tickets) [status=403]"
+      ]
+    },
+    {
+      "id": "P17",
+      "folder": "Positive",
+      "title": "Administrator deletes ticket",
+      "method": "DELETE",
+      "path": "/tickets/1",
+      "request_body": null,
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Positive/P17_AdminDeleteTicket.png",
+      "log_expect": [
+        "INFO",
+        "Admin activity"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:50,252 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 deleted ticket_id=1 (owner user_id=2)",
+      "log_lines": [
+        "2026-12-19 07:41:50,252 | INFO     | support_ticket_app.api | Admin activity: administrator user_id=1 deleted ticket_id=1 (owner user_id=2)",
+        "2026-12-19 07:41:50,252 | INFO     | support_ticket_app.api | Ticket deleted: ticket_id=1 by user_id=1"
+      ]
+    },
+    {
+      "id": "A11",
+      "folder": "Additional",
+      "title": "Administrator logout",
+      "method": "POST",
+      "path": "/logout",
+      "request_body": null,
+      "expected": 200,
+      "actual": 200,
+      "status_ok": true,
+      "screenshot": "Additional/A11_AdminLogout.png",
+      "log_expect": [
+        "INFO",
+        "User logged out"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:52,745 | INFO     | support_ticket_app.api | User logged out: user_id=1",
+      "log_lines": [
+        "2026-12-19 07:41:52,745 | INFO     | support_ticket_app.api | User logged out: user_id=1"
+      ]
+    },
+    {
+      "id": "A12",
+      "folder": "Additional",
+      "title": "Admin endpoint after admin logout is rejected",
+      "method": "GET",
+      "path": "/admin/users",
+      "request_body": null,
+      "expected": 401,
+      "actual": 401,
+      "status_ok": true,
+      "screenshot": "Additional/A12_AdminAfterLogout.png",
+      "log_expect": [
+        "WARNING",
+        "Unauthorized access attempt"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:41:54,751 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /admin/users without a valid session [status=401]",
+      "log_lines": [
+        "2026-12-19 07:41:54,751 | WARNING  | support_ticket_app.errors | Unauthorized access attempt: GET /admin/users without a valid session [status=401]"
+      ]
+    },
+    {
+      "id": "E01",
+      "folder": "Exceptions",
+      "title": "Database operation fails during ticket creation (controlled)",
+      "method": "POST",
+      "path": "/tickets",
+      "request_body": {
+        "title": "Unable to access email",
+        "description": "The email application displays an access error.",
+        "category": "Technical",
+        "priority": "Medium"
+      },
+      "expected": 500,
+      "actual": 500,
+      "status_ok": true,
+      "screenshot": "Exceptions/E01_DatabaseFailure.png",
+      "log_expect": [
+        "ERROR",
+        "Database operation failed while creating ticket"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:42:01,916 | ERROR    | support_ticket_app.errors | Database operation failed while creating ticket (OperationalError)",
+      "log_lines": [
+        "2026-12-19 07:42:01,916 | ERROR    | support_ticket_app.errors | Database operation failed while creating ticket (OperationalError)"
+      ]
+    },
+    {
+      "id": "E02",
+      "folder": "Exceptions",
+      "title": "Database operation fails during ticket retrieval (controlled)",
+      "method": "GET",
+      "path": "/tickets",
+      "request_body": null,
+      "expected": 500,
+      "actual": 500,
+      "status_ok": true,
+      "screenshot": "Exceptions/E02_RetrievalFailure.png",
+      "log_expect": [
+        "ERROR",
+        "Database operation failed while retrieving tickets"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:42:05,271 | ERROR    | support_ticket_app.errors | Database operation failed while retrieving tickets (OperationalError)",
+      "log_lines": [
+        "2026-12-19 07:42:05,271 | ERROR    | support_ticket_app.errors | Database operation failed while retrieving tickets (OperationalError)"
+      ]
+    },
+    {
+      "id": "E03",
+      "folder": "Exceptions",
+      "title": "Unexpected exception during ticket update (controlled)",
+      "method": "PUT",
+      "path": "/tickets/1",
+      "request_body": {
+        "title": "Unable to access email",
+        "description": "The email application displays an access error.",
+        "category": "Technical",
+        "priority": "High"
+      },
+      "expected": 500,
+      "actual": 500,
+      "status_ok": true,
+      "screenshot": "Exceptions/E03_UpdateException.png",
+      "log_expect": [
+        "ERROR",
+        "Unexpected application exception during PUT /tickets/1"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:42:08,522 | ERROR    | support_ticket_app.errors | Unexpected application exception during PUT /tickets/1: RuntimeError [status=500]",
+      "log_lines": [
+        "2026-12-19 07:42:08,522 | ERROR    | support_ticket_app.errors | Unexpected application exception during PUT /tickets/1: RuntimeError [status=500]"
+      ]
+    },
+    {
+      "id": "E04",
+      "folder": "Exceptions",
+      "title": "Unexpected exception during ticket deletion (controlled)",
+      "method": "DELETE",
+      "path": "/tickets/1",
+      "request_body": null,
+      "expected": 500,
+      "actual": 500,
+      "status_ok": true,
+      "screenshot": "Exceptions/E04_DeleteException.png",
+      "log_expect": [
+        "ERROR",
+        "Unexpected application exception during DELETE /tickets/1"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:42:11,070 | ERROR    | support_ticket_app.errors | Unexpected application exception during DELETE /tickets/1: RuntimeError [status=500]",
+      "log_lines": [
+        "2026-12-19 07:42:11,070 | ERROR    | support_ticket_app.errors | Unexpected application exception during DELETE /tickets/1: RuntimeError [status=500]"
+      ]
+    },
+    {
+      "id": "E05",
+      "folder": "Exceptions",
+      "title": "Mocked dependency (MagicMock) raises an exception",
+      "method": "GET",
+      "path": "/tickets/1",
+      "request_body": null,
+      "expected": 500,
+      "actual": 500,
+      "status_ok": true,
+      "screenshot": "Exceptions/E05_MockedDependencyException.png",
+      "log_expect": [
+        "ERROR",
+        "Unexpected application exception during GET /tickets/1"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:42:13,281 | ERROR    | support_ticket_app.errors | Unexpected application exception during GET /tickets/1: RuntimeError [status=500]",
+      "log_lines": [
+        "2026-12-19 07:42:13,281 | ERROR    | support_ticket_app.errors | Unexpected application exception during GET /tickets/1: RuntimeError [status=500]"
+      ]
+    },
+    {
+      "id": "E06",
+      "folder": "Exceptions",
+      "title": "Database session dependency fails (controlled)",
+      "method": "GET",
+      "path": "/tickets",
+      "request_body": null,
+      "expected": 500,
+      "actual": 500,
+      "status_ok": true,
+      "screenshot": "Exceptions/E06_DatabaseSessionFailure.png",
+      "log_expect": [
+        "ERROR",
+        "Database operation failed: GET /tickets"
+      ],
+      "log_verified": true,
+      "log_line": "2026-12-19 07:42:15,650 | ERROR    | support_ticket_app.errors | Database operation failed: GET /tickets (OperationalError) [status=500]",
+      "log_lines": [
+        "2026-12-19 07:42:15,650 | ERROR    | support_ticket_app.errors | Database operation failed: GET /tickets (OperationalError) [status=500]"
+      ]
+    }
+  ],
+  "session_trace": {
+    "P02": {
+      "title": "Login using valid credentials (session created)",
+      "method": "POST",
+      "path": "/login",
+      "status": 200,
+      "request_cookie": "",
+      "set_cookie": "session=eyJ1c2VyX2lkIjogMiwgInJvbGUiOiAidXNlciJ9.ayY06A.ncuer1BMC7_NDnmdbhcx_Bkl2LI; path=/; Max-Age=3600; httponly; samesite=lax"
+    },
+    "P03": {
+      "title": "Access user dashboard (session cookie sent)",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": 200,
+      "request_cookie": "session=eyJ1c2VyX2lkIjogMiwgInJvbGUiOiAidXNlciJ9.ayY06A.ncuer1BMC7_NDnmdbhcx_Bkl2LI",
+      "set_cookie": ""
+    },
+    "N07": {
+      "title": "Access admin dashboard as normal user",
+      "method": "GET",
+      "path": "/admin/dashboard",
+      "status": 403,
+      "request_cookie": "session=eyJ1c2VyX2lkIjogMiwgInJvbGUiOiAidXNlciJ9.ayY06A.ncuer1BMC7_NDnmdbhcx_Bkl2LI",
+      "set_cookie": ""
+    },
+    "P10": {
+      "title": "Logout (session cleared)",
+      "method": "POST",
+      "path": "/logout",
+      "status": 200,
+      "request_cookie": "session=eyJ1c2VyX2lkIjogMiwgInJvbGUiOiAidXNlciJ9.ayY06A.ncuer1BMC7_NDnmdbhcx_Bkl2LI",
+      "set_cookie": "session=null; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; httponly; samesite=lax"
+    },
+    "N16": {
+      "title": "Access protected endpoint after logout",
+      "method": "GET",
+      "path": "/tickets",
+      "status": 401,
+      "request_cookie": "",
+      "set_cookie": ""
+    },
+    "P11": {
+      "title": "Administrator login (admin session created)",
+      "method": "POST",
+      "path": "/login",
+      "status": 200,
+      "request_cookie": "",
+      "set_cookie": "session=eyJ1c2VyX2lkIjogMSwgInJvbGUiOiAiYWRtaW4ifQ==.ayY1Kw.ZJFuuYHrsTCXkMuaJB5oo6HR5sk; path=/; Max-Age=3600; httponly; samesite=lax"
+    },
+    "P12": {
+      "title": "Access admin dashboard",
+      "method": "GET",
+      "path": "/admin/dashboard",
+      "status": 200,
+      "request_cookie": "session=eyJ1c2VyX2lkIjogMSwgInJvbGUiOiAiYWRtaW4ifQ==.ayY1Kw.ZJFuuYHrsTCXkMuaJB5oo6HR5sk",
+      "set_cookie": ""
+    }
+  }
+}

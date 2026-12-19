@@ -1,58 +1,76 @@
+"""Checks the REAL logs/application.log against spec sections 10, 17 and 17.1 and writes a report.
+Usage: python scripts/verify_logs.py <log_file> <report_md>"""
+import re
+import sys
 from pathlib import Path
-from datetime import datetime
 
-ROOT = Path(__file__).resolve().parents[1]
-LOG = ROOT / "logs" / "application.log"
+log_path, report_path = Path(sys.argv[1]), Path(sys.argv[2])
+text = log_path.read_text(encoding="utf-8")
+records = [ln for ln in text.splitlines() if re.match(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2},\d{3} \| ", ln)]
 
-EXPECTED = [
-    ("successful registration", "New user registered", "INFO"),
-    ("successful login", "User logged in successfully", "INFO"),
-    ("failed login", "Invalid login credentials", "WARNING"),
-    ("successful logout", "User logged out", "INFO"),
-    ("ticket creation", "Ticket created successfully", "INFO"),
-    ("ticket retrieval", "Tickets retrieved", "INFO"),
-    ("ticket update", "Ticket updated successfully", "INFO"),
-    ("ticket deletion", "Ticket deleted", "INFO"),
-    ("unauthorized access", "Unauthorized access attempt", "WARNING"),
-    ("forbidden access", "Forbidden access attempt", "WARNING"),
-    ("ticket not found", "Ticket not found", "WARNING"),
-    ("validation failure", "Request validation failure", "WARNING"),
-    ("database failure", "Database exception", "ERROR"),
-    ("unexpected exception", "Unexpected", "ERROR"),
-    ("administrator activity", "Administrator", "INFO"),
+LEVEL_TABLE = [  # (event, expected level, substring that identifies it)
+    ("Successful registration", "INFO", "User registered successfully"),
+    ("Successful login", "INFO", "User logged in successfully"),
+    ("Failed login", "WARNING", "Invalid login credentials"),
+    ("Successful logout", "INFO", "User logged out"),
+    ("Successful ticket creation", "INFO", "Ticket created successfully"),
+    ("Successful ticket retrieval", "INFO", "Tickets retrieved"),
+    ("Successful ticket update", "INFO", "Ticket updated successfully"),
+    ("Successful ticket deletion", "INFO", "Ticket deleted"),
+    ("Unauthorized access attempt", "WARNING", "Unauthorized access attempt"),
+    ("Forbidden administrator access", "WARNING", "attempted administrator operation"),
+    ("Ticket not found", "WARNING", "Ticket not found"),
+    ("Request validation failure", "WARNING", "Invalid request data"),
+    ("Database exception", "ERROR", "Database operation failed"),
+    ("Unexpected application exception", "ERROR", "Unexpected application exception"),
+    ("Administrator activity", "INFO", "Admin activity"),
 ]
 
-def main() -> int:
-    if not LOG.exists():
-        print(f"FAIL: missing log file: {LOG}")
-        return 1
 
-    text = LOG.read_text(encoding="utf-8")
-    missing = [f"{name} ({level})" for name, marker, level in EXPECTED if marker not in text]
-    if missing:
-        print("FAIL: missing expected log evidence:")
-        for name in missing:
-            print(f"  - {name}")
-        return 1
+def find(level, needle):
+    hits = [ln for ln in records if f"| {level:<8} |" in ln and needle in ln]
+    return hits
 
-    forbidden = ("password=", "password_hash", "$2b$", "SESSION_SECRET=", "Evidence@123", "EvidenceAdmin@123")
-    exposed = [marker for marker in forbidden if marker in text]
-    if exposed:
-        print("FAIL: sensitive data marker found in log:")
-        for marker in exposed:
-            print(f"  - {marker}")
-        return 1
 
-    report = ["# Log Verification Report", "", f"Generated: {datetime.now().isoformat(timespec='seconds')}", "", "| PDF requirement | Marker | Level | Result |", "|---|---|---|---|"]
-    for name, marker, level in EXPECTED:
-        report.append(f"| {name} | `{marker}` | {level} | ALL PASS |")
-    report += ["", "## Security verification", "", "- Password values: absent", "- Password hashes (`$2b$`): absent", "- Session secret key: absent", "", "**ALL PASS**"]
-    (ROOT / "Submission" / "Logs").mkdir(parents=True, exist_ok=True)
-    (ROOT / "Submission" / "Logs" / "log_verification_report.md").write_text("\n".join(report), encoding="utf-8")
-    print("PASS: application log verification")
-    print(f"  log: {LOG}")
-    print(f"  verified events: {len(EXPECTED)}")
-    return 0
+rows, all_ok = [], True
+for event, level, needle in LEVEL_TABLE:
+    hits = find(level, needle)
+    other_levels = [ln for ln in records if needle in ln and f"| {level:<8} |" not in ln]
+    ok = bool(hits) and not other_levels
+    all_ok &= ok
+    sample = hits[0][:200].replace("|", "\\|") if hits else "NOT FOUND"
+    rows.append(f"| {event} | {level} | {len(hits)} | {'PASS' if ok else 'FAIL'} | `{sample}` |")
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+fmt_ok = all(re.match(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2},\d{3} \| (INFO|WARNING|ERROR)\s* \| ", ln) for ln in records)
+forbidden = ["Support@123", "WrongPassword", "Admin@12345", "$2b$", "$2a$", "swagger-demo-session-secret",
+             "test-only-session-secret", "SESSION_SECRET_KEY="]
+leaks = [f for f in forbidden if f in text]
+counts = {lv: sum(1 for ln in records if f"| {lv:<8} |" in ln) for lv in ("INFO", "WARNING", "ERROR")}
+
+checklist = [
+    ("1", "Successful operations have been logged", all(find("INFO", n) for _, l, n in LEVEL_TABLE if l == "INFO")),
+    ("2", "Failed login attempts are recorded", bool(find("WARNING", "Invalid login credentials"))),
+    ("3", "Unauthorized access attempts are recorded", bool(find("WARNING", "Unauthorized access attempt"))),
+    ("4", "Invalid requests are recorded", bool(find("WARNING", "Invalid request data"))),
+    ("5", "Ticket-not-found situations are recorded", bool(find("WARNING", "Ticket not found"))),
+    ("6", "Database failures are recorded", bool(find("ERROR", "Database operation failed"))),
+    ("7", "Unexpected exceptions are recorded", bool(find("ERROR", "Unexpected application exception"))),
+    ("8", "Administrator activities are recorded", bool(find("INFO", "Admin activity"))),
+    ("9", "Timestamps and log levels are present on every record", fmt_ok),
+    ("10", "Passwords, password hashes and session secrets are excluded", not leaks),
+]
+all_ok &= all(ok for *_, ok in checklist)
+
+out = [f"# Log Verification Report\n",
+       f"Source: `{log_path.name}` - generated by running the scenarios (not hand-written). "
+       f"Records: **{len(records)}** (INFO {counts['INFO']}, WARNING {counts['WARNING']}, ERROR {counts['ERROR']}).\n",
+       "## Section 17 - event to log level\n",
+       "| Event | Required level | Matching records | Result | First matching record |", "|---|---|---|---|---|",
+       *rows, "\n## Section 17.1 - verification checklist\n", "| # | Check | Result |", "|---|---|---|",
+       *[f"| {n} | {t} | {'PASS' if ok else 'FAIL'} |" for n, t, ok in checklist],
+       f"\nForbidden strings searched: {', '.join('`'+f+'`' for f in forbidden)} -> "
+       f"{'none found' if not leaks else 'FOUND: ' + ', '.join(leaks)}.\n",
+       f"**Overall: {'ALL CHECKS PASS' if all_ok else 'FAILURES PRESENT'}**\n"]
+report_path.write_text("\n".join(out), encoding="utf-8")
+print("\n".join(out))
+sys.exit(0 if all_ok else 1)

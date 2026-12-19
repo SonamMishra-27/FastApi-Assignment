@@ -1,28 +1,46 @@
+"""SQLAlchemy models: exactly two tables - users and support_tickets."""
 from datetime import datetime, timezone
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy.orm import relationship
+
 from database import Base
+
+
+def utcnow() -> datetime:
+    """Naive UTC timestamp (matches the ISO format shown in the assignment)."""
+    return datetime.now(timezone.utc).replace(tzinfo=None, microsecond=0)
+
 
 class User(Base):
     __tablename__ = "users"
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    name: Mapped[str] = mapped_column(String, nullable=False)
-    email: Mapped[str] = mapped_column(String, unique=True, nullable=False, index=True)
-    password: Mapped[str] = mapped_column(String, nullable=False)
-    role: Mapped[str] = mapped_column(String, nullable=False, default="user")
-    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
-    tickets: Mapped[list["SupportTicket"]] = relationship(back_populates="user")
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String(100), nullable=False)
+    email = Column(String(255), unique=True, index=True, nullable=False)
+    password = Column(String(255), nullable=False)  # bcrypt hash, never plain text
+    role = Column(String(20), nullable=False, default="user")  # "user" or "admin"
+    is_active = Column(Boolean, nullable=False, default=True)
+    created_at = Column(DateTime, nullable=False, default=utcnow)
+
+    # One user -> many tickets
+    tickets = relationship(
+        "SupportTicket", back_populates="owner", cascade="all, delete-orphan"
+    )
+
 
 class SupportTicket(Base):
     __tablename__ = "support_tickets"
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    title: Mapped[str] = mapped_column(String, nullable=False)
-    description: Mapped[str] = mapped_column(Text, nullable=False)
-    category: Mapped[str] = mapped_column(String, nullable=False)
-    priority: Mapped[str] = mapped_column(String, nullable=False)
-    status: Mapped[str] = mapped_column(String, nullable=False, default="Open")
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
-    updated_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
-    user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id"), nullable=False)
-    user: Mapped["User"] = relationship(back_populates="tickets")
+
+    id = Column(Integer, primary_key=True, index=True)
+    title = Column(String(150), nullable=False)
+    description = Column(Text, nullable=False)
+    category = Column(String(20), nullable=False)  # Technical | Billing | General
+    priority = Column(String(10), nullable=False)  # Low | Medium | High
+    status = Column(String(20), nullable=False, default="Open")
+    created_at = Column(DateTime, nullable=False, default=utcnow)
+    updated_at = Column(DateTime, nullable=False, default=utcnow, onupdate=utcnow)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+
+    # Each ticket -> exactly one user
+    owner = relationship("User", back_populates="tickets")

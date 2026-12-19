@@ -1,13 +1,16 @@
-# Pytest Summary
+# Pytest Test Summary
 
-## Full suite
-Passed: 15
-Failed: 0
+Command: `pytest -v`
 
-## Run files
-- `Pytest_Full_Run.png`
-- `Pytest_Normal_API_Tests.png`
-- `Pytest_MagicMock_Run.png`
-- `Pytest_Logging_Cache_Tests.png`
+| Metric | Count |
+|---|---|
+| Tests run | 69 |
+| Passed | 69 |
+| Failed | 0 |
+| Skipped | 0 |
 
-The raw terminal output and JUnit XML are stored alongside these screenshots.
+| File | Tests | Passed |
+|---|---|---|
+| test_logging_cache.py | 11 | 11 |
+| test_mocking.py | 11 | 11 |
+| test_tickets.py | 47 | 47 |

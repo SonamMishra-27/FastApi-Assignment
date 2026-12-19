@@ -1,53 +1,100 @@
+"""Shared fixtures. Tests run against an isolated IN-MEMORY SQLite database and a
+separate log file, so the real application database/log are never touched."""
 import os
 import sys
 from pathlib import Path
 
-import pytest
-from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-os.environ.setdefault("SESSION_SECRET", "test-only-session-secret")
-os.environ.setdefault("ADMIN_EMAIL", "admin@example.com")
-os.environ.setdefault("ADMIN_PASSWORD", "Admin@123")
+# Must be set BEFORE the application modules are imported.
+os.environ["SESSION_SECRET_KEY"] = "test-only-session-secret"
+os.environ["DATABASE_URL"] = "sqlite://"                       # in-memory test database
+os.environ["LOG_FILE"] = str(ROOT / "logs" / "pytest_application.log")
+os.environ["CACHE_TTL_SECONDS"] = "60"
 
-from database import Base
-from main import app
-from database import get_db
-from models import User
-from auth import hash_password
+import pytest  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
 
-@pytest.fixture
-def db_session():
-    engine = create_engine("sqlite:///./test_support_tickets.db", connect_args={"check_same_thread": False})
-    TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+import auth  # noqa: E402
+import crud  # noqa: E402
+from cache import ticket_cache  # noqa: E402
+from database import Base, SessionLocal, engine  # noqa: E402
+from main import app  # noqa: E402
+
+PASSWORD = "Support@123"
+ADMIN_EMAIL = "admin@example.com"
+ADMIN_PASSWORD = "Admin@12345"
+
+TICKET = {
+    "title": "Unable to access email",
+    "description": "The email application displays an access error.",
+    "category": "Technical",
+    "priority": "Medium",
+}
+
+
+@pytest.fixture(autouse=True)
+def fresh_state():
+    """Every test starts with empty tables, an empty cache and no dependency overrides."""
     Base.metadata.drop_all(bind=engine)
     Base.metadata.create_all(bind=engine)
-    db = TestingSessionLocal()
-    db.add(User(name="Administrator", email="admin@example.com",
-                password=hash_password("Admin@123"), role="admin", is_active=True))
-    db.commit()
-    try:
-        yield db
-    finally:
-        db.close()
-        Base.metadata.drop_all(bind=engine)
+    ticket_cache.clear()
+    app.dependency_overrides.clear()
+    yield
+    app.dependency_overrides.clear()
+
+
+def make_client() -> TestClient:
+    # raise_server_exceptions=False: unexpected errors become real HTTP 500 responses,
+    # exactly as a client would see them.
+    return TestClient(app, raise_server_exceptions=False)
+
+
+def register(client, name="Asha Rao", email="asha@example.com", password=PASSWORD):
+    return client.post("/register", json={"name": name, "email": email, "password": password})
+
+
+def login(client, email="asha@example.com", password=PASSWORD):
+    return client.post("/login", json={"email": email, "password": password})
+
+
+def create_ticket(client, **overrides):
+    return client.post("/tickets", json={**TICKET, **overrides})
+
+
+def seed_admin():
+    with SessionLocal() as db:
+        crud.create_user(db, "Support Admin", ADMIN_EMAIL, auth.hash_password(ADMIN_PASSWORD), role="admin")
+
 
 @pytest.fixture
-def client(db_session):
-    TestingSessionLocal = db_session.get_bind().__class__
-    engine = db_session.get_bind()
-    Session = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+def client():
+    """Anonymous client (no session)."""
+    return make_client()
 
-    def override_get_db():
-        db = Session()
-        try:
-            yield db
-        finally:
-            db.close()
 
-    app.dependency_overrides[get_db] = override_get_db
-    with TestClient(app) as test_client:
-        yield test_client
-    app.dependency_overrides.clear()
+@pytest.fixture
+def user_client():
+    """Client logged in as the normal user Asha Rao (user id 1)."""
+    c = make_client()
+    assert register(c).status_code == 201
+    assert login(c).status_code == 200
+    return c
+
+
+@pytest.fixture
+def other_client(user_client):
+    """Client logged in as a second normal user (Ben Iyer). Depends on user_client so Asha is id 1."""
+    c = make_client()
+    assert register(c, "Ben Iyer", "ben@example.com").status_code == 201
+    assert login(c, "ben@example.com").status_code == 200
+    return c
+
+
+@pytest.fixture
+def admin_client():
+    seed_admin()
+    c = make_client()
+    assert login(c, ADMIN_EMAIL, ADMIN_PASSWORD).status_code == 200
+    return c

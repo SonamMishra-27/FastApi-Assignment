@@ -1,45 +1,151 @@
 # Scenario Verification Sheet
 
-| Scenario ID | Executed | Screenshot filename | Log verified | Actual log line | Expected status | Actual status | Pytest test |
-|---|---|---|---|---|---:|---:|---|
-| P01 | Yes | P01_Register.png | Yes |  | 201 | 201 | test_p01_p10_normal_workflow |
-| P02 | Yes | P02_Login.png | Yes |  | 200 | 200 | test_p01_p10_normal_workflow |
-| P03 | Yes | P03_UserDashboard.png | Yes |  | 200 | 200 | test_p01_p10_normal_workflow |
-| P04 | Yes | P04_CreateTicket.png | Yes | 2026-12-19 15:41:23,022 INFO support_ticket_app Tickets retrieved for user dashboard: id=2 | 201 | 201 | test_p01_p10_normal_workflow |
-| P05 | Yes | P05_ListTickets.png | Yes | 2026-12-19 15:41:23,022 INFO support_ticket_app Tickets retrieved for user dashboard: id=2 | 200 | 200 | test_p01_p10_normal_workflow |
-| P06 | Yes | P06_GetTicket.png | Yes | 2026-12-19 15:41:23,022 INFO support_ticket_app Tickets retrieved for user dashboard: id=2 | 200 | 200 | test_p01_p10_normal_workflow |
-| P07 | Yes | P07_PUTTicket.png | Yes | 2026-12-19 15:41:23,022 INFO support_ticket_app Tickets retrieved for user dashboard: id=2 | 200 | 200 | test_p01_p10_normal_workflow |
-| P08 | Yes | P08_PatchTicket.png | Yes | 2026-12-19 15:41:23,022 INFO support_ticket_app Tickets retrieved for user dashboard: id=2 | 200 | 200 | test_p01_p10_normal_workflow |
-| P09 | Yes | P09_DeleteTicket.png | Yes | 2026-12-19 15:41:23,022 INFO support_ticket_app Tickets retrieved for user dashboard: id=2 | 200 | 200 | test_p01_p10_normal_workflow |
-| P10 | Yes | P10_Logout.png | Yes |  | 200 | 200 | test_p01_p10_normal_workflow |
-| P11 | Yes | P11_AdminLogin.png | Yes |  | 200 | 200 | test_admin_workflow |
-| P12 | Yes | P12_AdminDashboard.png | Yes |  | 200 | 200 | test_admin_workflow |
-| P13 | Yes | P13_AdminUsers.png | Yes |  | 200 | 200 | test_admin_workflow |
-| P14 | Yes | P14_AdminTickets.png | Yes |  | 200 | 200 | test_admin_workflow |
-| P15 | Yes | P15_AdminStatus.png | Yes | 2026-12-19 15:41:23,022 INFO support_ticket_app Tickets retrieved for user dashboard: id=2 | 200 | 200 | test_admin_workflow |
-| P16 | Yes | P16_AdminPriority.png | Yes | 2026-12-19 15:41:23,022 INFO support_ticket_app Tickets retrieved for user dashboard: id=2 | 200 | 200 | test_admin_workflow |
-| P17 | Yes | P17_AdminDelete.png | Yes |  | 200 | 200 | test_admin_workflow |
-| N01 | Yes | N01_InvalidEmail.png | Yes | 2026-12-19 15:42:23,434 WARNING support_ticket_app Request validation failure: [{'loc': ('body', 'category'), 'msg': "Input should be 'Technical', 'Billing' or 'General'", 'type': 'enum'}] | 422 | 422 | test_negative_registration_and_login |
-| N02 | Yes | N02_DuplicateEmail.png | Yes | 2026-12-19 15:42:46,473 INFO support_ticket_app New user registered: id=5 | 409 | 409 | test_negative_registration_and_login |
-| N03 | Yes | N03_MissingFields.png | Yes | 2026-12-19 15:42:23,434 WARNING support_ticket_app Request validation failure: [{'loc': ('body', 'category'), 'msg': "Input should be 'Technical', 'Billing' or 'General'", 'type': 'enum'}] | 422 | 422 | test_negative_registration_and_login |
-| N04 | Yes | N04_InvalidPassword.png | Yes | 2026-12-19 15:42:07,043 WARNING support_ticket_app Invalid login credentials | 401 | 401 | test_negative_registration_and_login |
-| N05 | Yes | N05_UnregisteredEmail.png | Yes | 2026-12-19 15:42:07,043 WARNING support_ticket_app Invalid login credentials | 401 | 401 | test_negative_registration_and_login |
-| N06 | Yes | N06_NoLogin.png | Yes | 2026-12-19 15:42:58,110 WARNING support_ticket_app Unauthorized access attempt: /admin/dashboard | 401 | 401 | test_cross_user_and_admin_authorization |
-| N07 | Yes | N07_NormalAdminDashboard.png | Yes | 2026-12-19 15:42:40,837 WARNING support_ticket_app Forbidden access attempt: /admin/tickets/3 | 403 | 403 | test_cross_user_and_admin_authorization |
-| N08 | Yes | N08_CrossUserTicket.png | Yes | 2026-12-19 15:42:40,837 WARNING support_ticket_app Forbidden access attempt: /admin/tickets/3 | 403 | 403 | test_cross_user_and_admin_authorization |
-| N09 | Yes | N09_MissingTitle.png | Yes | 2026-12-19 15:42:23,434 WARNING support_ticket_app Request validation failure: [{'loc': ('body', 'category'), 'msg': "Input should be 'Technical', 'Billing' or 'General'", 'type': 'enum'}] | 422 | 422 | test_ticket_validation_and_not_found |
-| N10 | Yes | N10_EmptyDescription.png | Yes | 2026-12-19 15:42:23,434 WARNING support_ticket_app Request validation failure: [{'loc': ('body', 'category'), 'msg': "Input should be 'Technical', 'Billing' or 'General'", 'type': 'enum'}] | 422 | 422 | test_ticket_validation_and_not_found |
-| N11 | Yes | N11_InvalidPriority.png | Yes | 2026-12-19 15:42:23,434 WARNING support_ticket_app Request validation failure: [{'loc': ('body', 'category'), 'msg': "Input should be 'Technical', 'Billing' or 'General'", 'type': 'enum'}] | 422 | 422 | test_ticket_validation_and_not_found |
-| N12 | Yes | N12_NonExistingTicket.png | Yes | 2026-12-19 15:42:29,067 WARNING support_ticket_app Ticket not found: /tickets/999999 | 404 | 404 | test_ticket_validation_and_not_found |
-| N13 | Yes | N13_UpdateNonExistingTicket.png | Yes | 2026-12-19 15:42:29,067 WARNING support_ticket_app Ticket not found: /tickets/999999 | 404 | 404 | test_ticket_validation_and_not_found |
-| N14 | Yes | N14_DeleteNonExistingTicket.png | Yes | 2026-12-19 15:42:29,067 WARNING support_ticket_app Ticket not found: /tickets/999999 | 404 | 404 | test_ticket_validation_and_not_found |
-| N15 | Yes | N15_InvalidCategory.png | Yes | 2026-12-19 15:42:23,434 WARNING support_ticket_app Request validation failure: [{'loc': ('body', 'category'), 'msg': "Input should be 'Technical', 'Billing' or 'General'", 'type': 'enum'}] | 422 | 422 | test_ticket_validation_and_not_found |
-| N16 | Yes | N16_AfterLogout.png | Yes | 2026-12-19 15:42:58,110 WARNING support_ticket_app Unauthorized access attempt: /admin/dashboard | 401 | 401 | test_cross_user_and_admin_authorization |
-| N17 | Yes | N17_NormalAdminUpdate.png | Yes | 2026-12-19 15:42:40,837 WARNING support_ticket_app Forbidden access attempt: /admin/tickets/3 | 403 | 403 | test_cross_user_and_admin_authorization |
-| N18 | Yes | N18_PublicAdminRole.png | Yes | 2026-12-19 15:42:46,473 INFO support_ticket_app New user registered: id=5 | 201 | 201 | test_cross_user_and_admin_authorization |
-| E01 | Yes | E01_DatabaseFailure.png | Yes | 2026-12-19 15:43:27,357 ERROR support_ticket_app Unexpected application exception | 500 | 500 | test_controlled_database_creation_failure |
-| E02 | Yes | E02_RetrievalFailure.png | Yes | 2026-12-19 15:43:27,357 ERROR support_ticket_app Unexpected application exception | 500 | 500 | test_controlled_retrieval_failure |
-| E03 | Yes | E03_UpdateFailure.png | Yes | 2026-12-19 15:43:27,357 ERROR support_ticket_app Unexpected application exception | 500 | 500 | test_controlled_unexpected_exception |
-| E04 | Yes | E04_DeleteFailure.png | Yes | 2026-12-19 15:43:27,357 ERROR support_ticket_app Unexpected application exception | 500 | 500 | test_mocked_exception |
-| E05 | Yes | E05_MockedException.png | Yes | 2026-12-19 15:43:27,357 ERROR support_ticket_app Unexpected application exception | 500 | 500 | test_mocked_exception |
-| E06 | Yes | E06_DependencyFailure.png | Yes | 2026-12-19 15:43:27,357 ERROR support_ticket_app Unexpected application exception | 500 | 500 | test_mocked_exception |
+Traceability: **Scenario execution -> Swagger screenshot -> application.log entry**; for automated tests: **Pytest execution -> test result -> assertion evidence**; for mocks: **MagicMock configuration -> simulated behaviour -> assertion**.
+
+Screenshot paths are relative to `Swagger_Screenshots/`. Log entries are copied from `Logs/application.log` by the run script. Scenarios `A01+` are additional checks beyond the mandatory list.
+
+| ID | Scenario | Endpoint | Expected / Actual HTTP | Executed | Screenshot | Log verified | Level | Log entry | Pytest test(s) |
+|---|---|---|---|---|---|---|---|---|---|
+| P01 | Register a new normal user | POST /register | 201 / 201 | Yes | `Positive/P01_Register.png` | Yes | INFO | `2026-12-19 07:40:09,181 / INFO     / support_ticket_app.api / User registered successfully: user_id=2 email=asha@example.com role=user` | test_P01_register_new_user |
+| P02 | Login using valid credentials (session created) | POST /login | 200 / 200 | Yes | `Positive/P02_Login.png` | Yes | INFO | `2026-12-19 07:40:24,978 / INFO     / support_ticket_app.api / User logged in successfully: user_id=2 role=user` | test_P02_login_valid_credentials |
+| P03 | Access user dashboard (session cookie sent) | GET /dashboard | 200 / 200 | Yes | `Positive/P03_UserDashboard.png` | Yes | INFO | `2026-12-19 07:40:27,074 / INFO     / support_ticket_app.api / User dashboard viewed: user_id=2 total_tickets=0` | test_P03_user_dashboard |
+| P04 | Create a support ticket | POST /tickets | 201 / 201 | Yes | `Positive/P04_CreateTicket.png` | Yes | INFO | `2026-12-19 07:40:29,488 / INFO     / support_ticket_app.api / Ticket created successfully: ticket_id=1 user_id=2 category=Technical priority=Medium` | test_P04_create_ticket |
+| P05 | Retrieve all personal tickets (database, then cached) | GET /tickets | 200 / 200 | Yes | `Positive/P05_RetrieveTickets.png` | Yes | INFO | `2026-12-19 07:40:42,742 / INFO     / support_ticket_app.api / Tickets retrieved: user_id=2 count=1 source=database (cached for 60.0s)` | test_P05_retrieve_own_tickets_only |
+| P06 | Retrieve individual ticket | GET /tickets/1 | 200 / 200 | Yes | `Positive/P06_RetrieveTicket.png` | Yes | INFO | `2026-12-19 07:40:46,964 / INFO     / support_ticket_app.api / Ticket retrieved: ticket_id=1 user_id=2` | test_P06_retrieve_individual_ticket |
+| P07 | Update ticket using PUT | PUT /tickets/1 | 200 / 200 | Yes | `Positive/P07_UpdateTicketPUT.png` | Yes | INFO | `2026-12-19 07:40:49,633 / INFO     / support_ticket_app.api / Ticket updated successfully: ticket_id=1 by user_id=2 method=PUT` | test_P07_update_ticket_put |
+| P08 | Partially update ticket using PATCH (only priority) | PATCH /tickets/1 | 200 / 200 | Yes | `Positive/P08_PatchTicket.png` | Yes | INFO | `2026-12-19 07:40:57,408 / INFO     / support_ticket_app.api / Ticket updated successfully: ticket_id=1 by user_id=2 method=PATCH fields=['priority']` | test_P08_patch_ticket_preserves_other_fields |
+| P09 | Delete own ticket | DELETE /tickets/2 | 200 / 200 | Yes | `Positive/P09_DeleteOwnTicket.png` | Yes | INFO | `2026-12-19 07:41:23,672 / INFO     / support_ticket_app.api / Ticket deleted: ticket_id=2 by user_id=2` | test_P09_delete_own_ticket |
+| P10 | Logout (session cleared) | POST /logout | 200 / 200 | Yes | `Positive/P10_Logout.png` | Yes | INFO | `2026-12-19 07:41:25,843 / INFO     / support_ticket_app.api / User logged out: user_id=2` | test_P10_logout_clears_session |
+| P11 | Administrator login (admin session created) | POST /login | 200 / 200 | Yes | `Positive/P11_AdminLogin.png` | Yes | INFO | `2026-12-19 07:41:31,748 / INFO     / support_ticket_app.api / User logged in successfully: user_id=1 role=admin` | test_P11_admin_login |
+| P12 | Access admin dashboard | GET /admin/dashboard | 200 / 200 | Yes | `Positive/P12_AdminDashboard.png` | Yes | INFO | `2026-12-19 07:41:34,306 / INFO     / support_ticket_app.api / Admin dashboard viewed: administrator user_id=1` | test_P12_admin_dashboard |
+| P13 | Retrieve all registered users | GET /admin/users | 200 / 200 | Yes | `Positive/P13_AdminAllUsers.png` | Yes | INFO | `2026-12-19 07:41:36,176 / INFO     / support_ticket_app.api / Admin retrieved all users: administrator user_id=1 count=3` | test_P13_admin_retrieves_all_users |
+| P14 | Retrieve all tickets | GET /admin/tickets | 200 / 200 | Yes | `Positive/P14_AdminAllTickets.png` | Yes | INFO | `2026-12-19 07:41:38,170 / INFO     / support_ticket_app.api / Admin retrieved all tickets: administrator user_id=1 count=1` | test_P14_admin_retrieves_all_tickets |
+| P15 | Administrator updates ticket status | PATCH /admin/tickets/1 | 200 / 200 | Yes | `Positive/P15_AdminUpdateStatus.png` | Yes | INFO | `2026-12-19 07:41:40,446 / INFO     / support_ticket_app.api / Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): status 'O` | test_P15_admin_updates_status |
+| P16 | Administrator updates priority | PATCH /admin/tickets/1 | 200 / 200 | Yes | `Positive/P16_AdminUpdatePriority.png` | Yes | INFO | `2026-12-19 07:41:42,953 / INFO     / support_ticket_app.api / Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): priority ` | test_P16_admin_updates_priority |
+| P17 | Administrator deletes ticket | DELETE /tickets/1 | 200 / 200 | Yes | `Positive/P17_AdminDeleteTicket.png` | Yes | INFO | `2026-12-19 07:41:50,252 / INFO     / support_ticket_app.api / Admin activity: administrator user_id=1 deleted ticket_id=1 (owner user_id=2)` | test_P17_admin_deletes_ticket |
+| N01 | Register with invalid email | POST /register | 422 / 422 | Yes | `Negative/N01_InvalidEmail.png` | Yes | WARNING | `2026-12-19 07:40:11,373 / WARNING  / support_ticket_app.errors / Invalid request data: POST /register - body.email: value is not a valid email address` | test_N01_register_invalid_email |
+| N02 | Register with duplicate email | POST /register | 409 / 409 | Yes | `Negative/N02_DuplicateEmail.png` | Yes | WARNING | `2026-12-19 07:40:13,405 / WARNING  / support_ticket_app.errors / Registration failed: email already registered (email=asha@example.com) [status=409]` | test_N02_register_duplicate_email |
+| N03 | Register without mandatory fields (name missing) | POST /register | 422 / 422 | Yes | `Negative/N03_MissingFields.png` | Yes | WARNING | `2026-12-19 07:40:15,425 / WARNING  / support_ticket_app.errors / Invalid request data: POST /register - body.name: Field required [status=422]` | test_N03_register_missing_mandatory_fields |
+| N04 | Login with incorrect password | POST /login | 401 / 401 | Yes | `Negative/N04_IncorrectPassword.png` | Yes | WARNING | `2026-12-19 07:40:19,881 / WARNING  / support_ticket_app.errors / Invalid login credentials: wrong password for email=asha@example.com [status=401]` | test_N04_login_incorrect_password |
+| N05 | Login with unregistered email | POST /login | 401 / 401 | Yes | `Negative/N05_UnregisteredEmail.png` | Yes | WARNING | `2026-12-19 07:40:22,280 / WARNING  / support_ticket_app.errors / Invalid login credentials: no account for email=unknown@example.com [status=401]` | test_N05_login_unregistered_email |
+| N06 | Access dashboard without login | GET /dashboard | 401 / 401 | Yes | `Negative/N06_DashboardWithoutLogin.png` | Yes | WARNING | `2026-12-19 07:40:05,959 / WARNING  / support_ticket_app.errors / Unauthorized access attempt: GET /dashboard without a valid session [status=401]` | test_N06_dashboard_without_login |
+| N07 | Access admin dashboard as normal user | GET /admin/dashboard | 403 / 403 | Yes | `Negative/N07_AdminDashboardAsUser.png` | Yes | WARNING | `2026-12-19 07:41:17,425 / WARNING  / support_ticket_app.errors / Forbidden access: user_id=2 role=user attempted administrator operation (GET /admin/d` | test_N07_admin_dashboard_as_normal_user |
+| N08 | Access another user's ticket (policy: 403 Forbidden) | GET /tickets/1 | 403 / 403 | Yes | `Negative/N08_AccessOtherUsersTicket.png` | Yes | WARNING | `2026-12-19 07:41:12,918 / WARNING  / support_ticket_app.errors / Forbidden access: user_id=3 attempted to access ticket_id=1 owned by user_id=2 (GET /` | test_N08_access_another_users_ticket |
+| N09 | Create ticket with missing title | POST /tickets | 422 / 422 | Yes | `Negative/N09_MissingTitle.png` | Yes | WARNING | `2026-12-19 07:40:33,879 / WARNING  / support_ticket_app.errors / Invalid request data: POST /tickets - body.title: Field required [status=422]` | test_N09_create_ticket_missing_title |
+| N10 | Create ticket with empty description | POST /tickets | 422 / 422 | Yes | `Negative/N10_EmptyDescription.png` | Yes | WARNING | `2026-12-19 07:40:36,073 / WARNING  / support_ticket_app.errors / Invalid request data: POST /tickets - body.description: String should have at least 1` | test_N10_create_ticket_empty_description |
+| N11 | Create ticket with invalid priority | POST /tickets | 422 / 422 | Yes | `Negative/N11_InvalidPriority.png` | Yes | WARNING | `2026-12-19 07:40:38,361 / WARNING  / support_ticket_app.errors / Invalid request data: POST /tickets - body.priority: Input should be 'Low', 'Medium' ` | test_N11_create_ticket_invalid_priority |
+| N12 | Retrieve a non-existing ticket | GET /tickets/9999 | 404 / 404 | Yes | `Negative/N12_GetNonExistingTicket.png` | Yes | WARNING | `2026-12-19 07:41:00,380 / WARNING  / support_ticket_app.errors / Ticket not found: ticket_id=9999 requested by user_id=2 (GET /tickets/9999) [status=4` | test_N12_retrieve_nonexistent_ticket |
+| N13 | Update a non-existing ticket | PUT /tickets/9999 | 404 / 404 | Yes | `Negative/N13_UpdateNonExistingTicket.png` | Yes | WARNING | `2026-12-19 07:41:02,836 / WARNING  / support_ticket_app.errors / Ticket not found: ticket_id=9999 requested by user_id=2 (PUT /tickets/9999) [status=4` | test_N13_update_nonexistent_ticket |
+| N14 | Delete a non-existing ticket | DELETE /tickets/9999 | 404 / 404 | Yes | `Negative/N14_DeleteNonExistingTicket.png` | Yes | WARNING | `2026-12-19 07:41:05,085 / WARNING  / support_ticket_app.errors / Ticket not found: ticket_id=9999 requested by user_id=2 (DELETE /tickets/9999) [statu` | test_N14_delete_nonexistent_ticket |
+| N15 | Update ticket with invalid category (PUT) | PUT /tickets/1 | 422 / 422 | Yes | `Negative/N15_InvalidCategoryUpdate.png` | Yes | WARNING | `2026-12-19 07:40:54,487 / WARNING  / support_ticket_app.errors / Invalid request data: PUT /tickets/1 - body.category: Input should be 'Technical', 'B` | test_N15_update_ticket_invalid_category |
+| N16 | Access protected endpoint after logout | GET /tickets | 401 / 401 | Yes | `Negative/N16_AccessAfterLogout.png` | Yes | WARNING | `2026-12-19 07:41:28,118 / WARNING  / support_ticket_app.errors / Unauthorized access attempt: GET /tickets without a valid session [status=401]` | test_N16_protected_endpoint_after_logout |
+| N17 | Normal user attempts administrator ticket update | PATCH /admin/tickets/1 | 403 / 403 | Yes | `Negative/N17_AdminTicketUpdateAsUser.png` | Yes | WARNING | `2026-12-19 07:41:19,500 / WARNING  / support_ticket_app.errors / Forbidden access: user_id=2 role=user attempted administrator operation (PATCH /admin` | test_N17_normal_user_admin_ticket_update |
+| N18 | Public registration tries to assign admin role | POST /register | 422 / 422 | Yes | `Negative/N18_AdminRoleViaRegistration.png` | Yes | WARNING | `2026-12-19 07:40:17,389 / WARNING  / support_ticket_app.errors / Invalid request data: POST /register - body.role: Extra inputs are not permitted [sta` | test_N18_public_registration_cannot_assign_admin_role |
+| E01 | Database operation fails during ticket creation (controlled) | POST /tickets | 500 / 500 | Yes | `Exceptions/E01_DatabaseFailure.png` | Yes | ERROR | `2026-12-19 07:42:01,916 / ERROR    / support_ticket_app.errors / Database operation failed while creating ticket (OperationalError)` | test_E01_database_failure_during_ticket_creation |
+| E02 | Database operation fails during ticket retrieval (controlled) | GET /tickets | 500 / 500 | Yes | `Exceptions/E02_RetrievalFailure.png` | Yes | ERROR | `2026-12-19 07:42:05,271 / ERROR    / support_ticket_app.errors / Database operation failed while retrieving tickets (OperationalError)` | test_E02_database_failure_during_ticket_retrieval |
+| E03 | Unexpected exception during ticket update (controlled) | PUT /tickets/1 | 500 / 500 | Yes | `Exceptions/E03_UpdateException.png` | Yes | ERROR | `2026-12-19 07:42:08,522 / ERROR    / support_ticket_app.errors / Unexpected application exception during PUT /tickets/1: RuntimeError [status=500]` | test_E03_unexpected_exception_during_ticket_update |
+| E04 | Unexpected exception during ticket deletion (controlled) | DELETE /tickets/1 | 500 / 500 | Yes | `Exceptions/E04_DeleteException.png` | Yes | ERROR | `2026-12-19 07:42:11,070 / ERROR    / support_ticket_app.errors / Unexpected application exception during DELETE /tickets/1: RuntimeError [status=500]` | test_E04_unexpected_exception_during_ticket_deletion |
+| E05 | Mocked dependency (MagicMock) raises an exception | GET /tickets/1 | 500 / 500 | Yes | `Exceptions/E05_MockedDependencyException.png` | Yes | ERROR | `2026-12-19 07:42:13,281 / ERROR    / support_ticket_app.errors / Unexpected application exception during GET /tickets/1: RuntimeError [status=500]` | test_mock_4_E05_mocked_dependency_raises_exception |
+| E06 | Database session dependency fails (controlled) | GET /tickets | 500 / 500 | Yes | `Exceptions/E06_DatabaseSessionFailure.png` | Yes | ERROR | `2026-12-19 07:42:15,650 / ERROR    / support_ticket_app.errors / Database operation failed: GET /tickets (OperationalError) [status=500]` | test_E06_database_session_dependency_fails |
+| A01 | user_id in request body is rejected (ownership from session) | POST /tickets | 422 / 422 | Yes | `Additional/A01_UserIdInBodyRejected.png` | Yes | WARNING | `2026-12-19 07:40:31,671 / WARNING  / support_ticket_app.errors / Invalid request data: POST /tickets - body.user_id: Extra inputs are not permitted [s` | (Swagger-only additional check) |
+| A02 | Create ticket with invalid category | POST /tickets | 422 / 422 | Yes | `Additional/A02_InvalidCategoryOnCreate.png` | Yes | WARNING | `2026-12-19 07:40:40,557 / WARNING  / support_ticket_app.errors / Invalid request data: POST /tickets - body.category: Input should be 'Technical', 'Bi` | (Swagger-only additional check) |
+| A03 | Second GET /tickets is served from the in-memory cache | GET /tickets | 200 / 200 | Yes | `Additional/A03_CacheHit.png` | Yes | INFO | `2026-12-19 07:40:44,790 / INFO     / support_ticket_app.api / Tickets retrieved: user_id=2 count=1 source=cache` | (Swagger-only additional check) |
+| A04 | Cache invalidated after update: GET /tickets reads the database again | GET /tickets | 200 / 200 | Yes | `Additional/A04_CacheInvalidatedAfterUpdate.png` | Yes | INFO | `2026-12-19 07:40:51,823 / INFO     / support_ticket_app.api / Tickets retrieved: user_id=2 count=1 source=database (cached for 60.0s)` | (Swagger-only additional check) |
+| A05 | Register a second normal user (Ben) | POST /register | 201 / 201 | Yes | `Additional/A05_RegisterSecondUser.png` | Yes | INFO | `2026-12-19 07:41:08,256 / INFO     / support_ticket_app.api / User registered successfully: user_id=3 email=ben@example.com role=user` | (Swagger-only additional check) |
+| A06 | Login as the second normal user | POST /login | 200 / 200 | Yes | `Additional/A06_LoginSecondUser.png` | Yes | INFO | `2026-12-19 07:41:10,808 / INFO     / support_ticket_app.api / User logged in successfully: user_id=3 role=user` | (Swagger-only additional check) |
+| A07 | Delete another user's ticket is forbidden | DELETE /tickets/1 | 403 / 403 | Yes | `Additional/A07_DeleteOtherUsersTicket.png` | Yes | WARNING | `2026-12-19 07:41:15,215 / WARNING  / support_ticket_app.errors / Forbidden access: user_id=3 attempted to access ticket_id=1 owned by user_id=2 (DELET` | (Swagger-only additional check) |
+| A08 | Create a second ticket (to be deleted by its owner) | POST /tickets | 201 / 201 | Yes | `Additional/A08_CreateSecondTicket.png` | Yes | INFO | `2026-12-19 07:41:21,561 / INFO     / support_ticket_app.api / Ticket created successfully: ticket_id=2 user_id=2 category=Billing priority=Low` | (Swagger-only additional check) |
+| A09 | Administrator updates status and priority together | PATCH /admin/tickets/1 | 200 / 200 | Yes | `Additional/A09_AdminUpdateStatusAndPriority.png` | Yes | INFO | `2026-12-19 07:41:45,788 / INFO     / support_ticket_app.api / Admin activity: administrator user_id=1 updated ticket_id=1 (owner user_id=2): status 'I` | (Swagger-only additional check) |
+| A10 | Administrator cannot create tickets (role matrix) | POST /tickets | 403 / 403 | Yes | `Additional/A10_AdminCannotCreateTicket.png` | Yes | WARNING | `2026-12-19 07:41:48,021 / WARNING  / support_ticket_app.errors / Forbidden access: user_id=1 role=admin attempted a normal-user-only operation (POST /` | (Swagger-only additional check) |
+| A11 | Administrator logout | POST /logout | 200 / 200 | Yes | `Additional/A11_AdminLogout.png` | Yes | INFO | `2026-12-19 07:41:52,745 / INFO     / support_ticket_app.api / User logged out: user_id=1` | (Swagger-only additional check) |
+| A12 | Admin endpoint after admin logout is rejected | GET /admin/users | 401 / 401 | Yes | `Additional/A12_AdminAfterLogout.png` | Yes | WARNING | `2026-12-19 07:41:54,751 / WARNING  / support_ticket_app.errors / Unauthorized access attempt: GET /admin/users without a valid session [status=401]` | (Swagger-only additional check) |
+
+## Pytest execution -> result -> assertion evidence
+
+| Test file | Test | Scenario | Result | Assertion evidence |
+|---|---|---|---|---|
+| test_logging_cache.py | `test_log_levels_for_success_and_failure_events` | spec 10 / 17 log levels | PASSED | each event produced a record at the level required by the assignment |
+| test_logging_cache.py | `test_logs_never_contain_passwords_hashes_or_secrets` | spec 10 / 17.1 item 10 - no sensitive data in logs | PASSED | the captured log text contains no password, no bcrypt hash and no session secret |
+| test_logging_cache.py | `test_log_file_has_timestamps_and_levels` | spec 17.1 item 9 - timestamps and log levels in the file | PASSED | last line starts with a timestamp and contains the level name |
+| test_logging_cache.py | `test_validation_errors_do_not_echo_submitted_input` | spec 10 - safe error responses | PASSED | 422 response carries loc/msg/type only (no 'input' echo) |
+| test_logging_cache.py | `test_unknown_route_is_logged_and_safe` | spec 10 - handled HTTP exceptions are not silently ignored | PASSED | 404 JSON and a WARNING log |
+| test_logging_cache.py | `test_cache_hit_avoids_database` | spec 11 items 3-4 cache hit | PASSED | repository called once; second response logged with source=cache |
+| test_logging_cache.py | `test_cache_invalidated_after_create_update_delete` | spec 11 item 5 invalidation | PASSED | every read reflects the modification (no stale data) |
+| test_logging_cache.py | `test_admin_change_invalidates_owners_cache` | spec 11 item 5 (admin modifies a user's ticket) | PASSED | user's next read shows the new status, then an empty list |
+| test_logging_cache.py | `test_cache_never_leaks_between_users` | spec 11 items 2 and 6 per-user keys | PASSED | distinct keys; each user only ever receives their own cached tickets |
+| test_logging_cache.py | `test_cache_entries_expire_after_ttl` | spec 11 item 7 time-based expiry | PASSED | value available before TTL, gone after TTL |
+| test_logging_cache.py | `test_cached_value_cannot_be_mutated_from_outside` | spec 11 data integrity | PASSED | the stored value is unchanged |
+| test_mocking.py | `test_mock_1_get_ticket_success` | Mock Test 1 - GET /tickets/1 success | PASSED | HTTP 200, returned JSON equals the sample ticket, get_ticket called once with 1 |
+| test_mocking.py | `test_mock_2_get_ticket_not_found` | Mock Test 2 - GET /tickets/42 not found | PASSED | HTTP 404 {"detail": "Ticket not found"}, repository called with 42, WARNING logged |
+| test_mocking.py | `test_mock_3_create_ticket_success` | Mock Test 3 - POST /tickets success | PASSED | HTTP 201, response equals sample ticket, create_ticket called once with user_id=1 and the payload |
+| test_mocking.py | `test_mock_4_E05_mocked_dependency_raises_exception` | E05 | PASSED | HTTP 500 with generic message, no internal text leaked, ERROR 'Unexpected application exception' logged |
+| test_mocking.py | `test_E01_database_failure_during_ticket_creation` | E01 | PASSED | 500 'Database operation failed', no SQL/driver text in response, ERROR logged, cache untouched |
+| test_mocking.py | `test_E02_database_failure_during_ticket_retrieval` | E02 | PASSED | 500 'Database operation failed'; ERROR log; failure result is NOT cached (next call hits the repo again) |
+| test_mocking.py | `test_E03_unexpected_exception_during_ticket_update` | E03 | PASSED | 500 for PUT and PATCH, no leak of the exception text, ERROR logged with method and path |
+| test_mocking.py | `test_E04_unexpected_exception_during_ticket_deletion` | E04 | PASSED | 500, safe body, ERROR log, delete_ticket was attempted once |
+| test_mocking.py | `test_E06_database_session_dependency_fails` | E06 | PASSED | 500 'Database operation failed' for login and for an authenticated call; no sqlite/path text leaked |
+| test_mocking.py | `test_mock_caching_avoids_database_retrieval` | spec 11 caching (MagicMock call counting) | PASSED | both responses equal; repository called exactly once |
+| test_mocking.py | `test_mock_user_id_comes_from_session_not_body` | spec 8 ownership (MagicMock call inspection) | PASSED | 422 for body with user_id (repository never called), then create_ticket called with user_id=1 |
+| test_tickets.py | `test_P01_register_new_user` | P01 | PASSED | 201, role defaults to 'user', password/hash not in response, hash stored in DB |
+| test_tickets.py | `test_P02_login_valid_credentials` | P02 | PASSED | 200, success message, session cookie set |
+| test_tickets.py | `test_P03_user_dashboard` | P03 | PASSED | 200, welcome message with name and id, zero counts, empty recent list |
+| test_tickets.py | `test_P04_create_ticket` | P04 | PASSED | 201, fields echoed, status Open, user_id taken from the session |
+| test_tickets.py | `test_P05_retrieve_own_tickets_only` | P05 | PASSED | each user receives only their own tickets |
+| test_tickets.py | `test_P06_retrieve_individual_ticket` | P06 | PASSED | 200 and the same ticket details |
+| test_tickets.py | `test_P07_update_ticket_put` | P07 | PASSED | 200, every field replaced, updated_at present |
+| test_tickets.py | `test_P08_patch_ticket_preserves_other_fields` | P08 | PASSED | priority changes; title/description/category/status unchanged |
+| test_tickets.py | `test_P09_delete_own_ticket` | P09 | PASSED | 200 'Ticket deleted successfully', then 404 |
+| test_tickets.py | `test_P10_logout_clears_session` | P10 | PASSED | 200 and the session cookie no longer authenticates |
+| test_tickets.py | `test_P11_admin_login` | P11 | PASSED | 200, role admin |
+| test_tickets.py | `test_P12_admin_dashboard` | P12 | PASSED | counts of users/tickets/open/in-progress/resolved/closed are correct |
+| test_tickets.py | `test_P13_admin_retrieves_all_users` | P13 | PASSED | 200, both users listed, no password or hash exposed |
+| test_tickets.py | `test_P14_admin_retrieves_all_tickets` | P14 | PASSED | tickets of every user are returned together with associated user info |
+| test_tickets.py | `test_P15_admin_updates_status` | P15 | PASSED | status changed, priority untouched |
+| test_tickets.py | `test_P16_admin_updates_priority` | P16 | PASSED | priority changed, status untouched |
+| test_tickets.py | `test_P17_admin_deletes_ticket` | P17 | PASSED | 200, ticket gone from the owner's list |
+| test_tickets.py | `test_N01_register_invalid_email` | N01 | PASSED | 422 pointing at body.email |
+| test_tickets.py | `test_N02_register_duplicate_email` | N02 | PASSED | second call 409 'Email already registered' |
+| test_tickets.py | `test_N03_register_missing_mandatory_fields` | N03 | PASSED | 422 each time |
+| test_tickets.py | `test_N04_login_incorrect_password` | N04 | PASSED | 401 and no session created |
+| test_tickets.py | `test_N05_login_unregistered_email` | N05 | PASSED | 401 with the same generic message (no user enumeration) |
+| test_tickets.py | `test_N06_dashboard_without_login` | N06 | PASSED | 401 'Authentication required' |
+| test_tickets.py | `test_N07_admin_dashboard_as_normal_user` | N07 | PASSED | 403 for all |
+| test_tickets.py | `test_N08_access_another_users_ticket` | N08 | PASSED | 403 each time and the ticket is unchanged |
+| test_tickets.py | `test_N09_create_ticket_missing_title` | N09 | PASSED | 422 pointing at body.title |
+| test_tickets.py | `test_N10_create_ticket_empty_description` | N10 | PASSED | 422 |
+| test_tickets.py | `test_N11_create_ticket_invalid_priority` | N11 | PASSED | 422 with the enum message |
+| test_tickets.py | `test_N12_retrieve_nonexistent_ticket` | N12 | PASSED | 404 'Ticket not found' |
+| test_tickets.py | `test_N13_update_nonexistent_ticket` | N13 | PASSED | 404 |
+| test_tickets.py | `test_N14_delete_nonexistent_ticket` | N14 | PASSED | 404 |
+| test_tickets.py | `test_N15_update_ticket_invalid_category` | N15 | PASSED | 422 and ticket unchanged |
+| test_tickets.py | `test_N16_protected_endpoint_after_logout` | N16 | PASSED | 401 for each |
+| test_tickets.py | `test_N17_normal_user_admin_ticket_update` | N17 | PASSED | 403 and ticket status unchanged |
+| test_tickets.py | `test_N18_public_registration_cannot_assign_admin_role` | N18 | PASSED | request rejected (422) and no admin account created |
+| test_tickets.py | `test_database_has_exactly_two_tables` | spec 3 - exactly two tables | PASSED | only users and support_tickets exist |
+| test_tickets.py | `test_one_to_many_relationship` | spec 3.3 relationship | PASSED | one user has many tickets, each ticket has exactly one owner |
+| test_tickets.py | `test_user_id_in_body_is_rejected_and_session_decides_owner` | spec 5.3/8 ownership | PASSED | 422; a valid ticket is always owned by the session user |
+| test_tickets.py | `test_patch_rejects_empty_body_and_status_for_normal_user` | spec 5.5 PATCH validation | PASSED | both 422 (users cannot set status) |
+| test_tickets.py | `test_admin_patch_validation` | spec 5.8 admin PATCH model | PASSED | 422 each; both fields together work |
+| test_tickets.py | `test_admin_cannot_use_user_only_endpoints` | spec 7 role matrix (user dashboard / create ticket = No for admin) | PASSED | 403 for both |
+| test_tickets.py | `test_admin_can_view_and_update_any_ticket` | spec 7 role matrix (view/update any ticket = Yes for admin) | PASSED | 200 |
+| test_tickets.py | `test_invalid_ticket_ids` | spec 8 invalid ticket IDs | PASSED | 422 for non-positive/non-numeric ids |
+| test_tickets.py | `test_inactive_account_cannot_login` | spec 6.3 step 4 (active check) | PASSED | 403 'Account is inactive' |
+| test_tickets.py | `test_sessions_are_independent` | spec 15.3 session demonstration | PASSED | each dashboard shows only its own user; logging one out leaves the other logged in |
+| test_tickets.py | `test_dashboard_counts_and_privacy` | spec 9.1 user dashboard | PASSED | counts only include the logged-in user's tickets; recent list limited to own tickets |
+| test_tickets.py | `test_swagger_ui_is_served_by_the_application` | spec 15 Swagger UI at /docs inside the application | PASSED | 200, Swagger UI page references locally served assets; every endpoint is documented |
+
+## MagicMock configuration -> simulated behaviour -> assertion
+
+| Test | MagicMock configuration | Simulated behaviour | Assertion | Result |
+|---|---|---|---|---|
+| `test_mock_1_get_ticket_success` | MagicMock(spec=TicketRepository); get_ticket.return_value = sample ticket; installed with dependency_overrides[get_ticket_repository] | endpoint reads the ticket from the mocked repository instead of the database | HTTP 200, returned JSON equals the sample ticket, get_ticket called once with 1 | PASSED |
+| `test_mock_2_get_ticket_not_found` | get_ticket.return_value = None (simulates a missing ticket) | endpoint raises HTTP 404 and logs a WARNING | HTTP 404 {"detail": "Ticket not found"}, repository called with 42, WARNING logged | PASSED |
+| `test_mock_3_create_ticket_success` | create_ticket.return_value = sample ticket (simulated successful creation) | endpoint passes the session user's id and validated data to the repository | HTTP 201, response equals sample ticket, create_ticket called once with user_id=1 and the payload | PASSED |
+| `test_mock_4_E05_mocked_dependency_raises_exception` | get_tickets_by_user.side_effect = RuntimeError('controlled failure ...') | the unexpected exception is caught by the global handler, logged at ERROR, safe 500 returned | HTTP 500 with generic message, no internal text leaked, ERROR 'Unexpected application exception' logged | PASSED |
+| `test_E01_database_failure_during_ticket_creation` | create_ticket.side_effect = sqlalchemy OperationalError | db_guard logs ERROR and returns a safe HTTP 500 | 500 'Database operation failed', no SQL/driver text in response, ERROR logged, cache untouched | PASSED |
+| `test_E02_database_failure_during_ticket_retrieval` | get_tickets_by_user.side_effect = OperationalError | exception handled, logged, safe 500 | 500 'Database operation failed'; ERROR log; failure result is NOT cached (next call hits the repo again) | PASSED |
+| `test_E03_unexpected_exception_during_ticket_update` | get_ticket returns a ticket; update_ticket.side_effect = RuntimeError | global handler logs ERROR and returns a generic 500 | 500 for PUT and PATCH, no leak of the exception text, ERROR logged with method and path | PASSED |
+| `test_E04_unexpected_exception_during_ticket_deletion` | get_ticket returns a ticket; delete_ticket.side_effect = RuntimeError | global handler logs ERROR and returns a generic 500 | 500, safe body, ERROR log, delete_ticket was attempted once | PASSED |
+| `test_E06_database_session_dependency_fails` | get_db dependency overridden with a generator that raises OperationalError | handled by the database exception handler - ERROR logged, no internal details exposed | 500 'Database operation failed' for login and for an authenticated call; no sqlite/path text leaked | PASSED |
+| `test_mock_caching_avoids_database_retrieval` | get_tickets_by_user.return_value = [sample ticket] | second GET /tickets is served from the in-memory cache | both responses equal; repository called exactly once | PASSED |
+| `test_mock_user_id_comes_from_session_not_body` | create_ticket.return_value = sample ticket | body containing user_id is rejected; valid body uses session user id | 422 for body with user_id (repository never called), then create_ticket called with user_id=1 | PASSED |

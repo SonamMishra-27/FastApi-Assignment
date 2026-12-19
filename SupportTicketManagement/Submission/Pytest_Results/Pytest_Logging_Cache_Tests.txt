@@ -1,14 +1,22 @@
+$ pytest -v tests/test_logging_cache.py
 ============================= test session starts =============================
 platform win32 -- Python 3.11.1, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Sonam\AppData\Local\Programs\Python\Python311\python.exe
-cachedir: .pytest_cache
 rootdir: C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement
 configfile: pytest.ini
 plugins: anyio-4.16.0
-collecting ... collected 3 items
+collecting ... collected 11 items
 
-tests/test_logging_cache.py::test_cache_stores_and_distinguishes_users PASSED [ 33%]
-tests/test_logging_cache.py::test_cache_invalidation_removes_entry PASSED [ 66%]
-tests/test_logging_cache.py::test_application_logger_writes_real_log PASSED [100%]
+tests/test_logging_cache.py::test_log_levels_for_success_and_failure_events PASSED [  9%]
+tests/test_logging_cache.py::test_logs_never_contain_passwords_hashes_or_secrets PASSED [ 18%]
+tests/test_logging_cache.py::test_log_file_has_timestamps_and_levels PASSED [ 27%]
+tests/test_logging_cache.py::test_validation_errors_do_not_echo_submitted_input PASSED [ 36%]
+tests/test_logging_cache.py::test_unknown_route_is_logged_and_safe PASSED [ 45%]
+tests/test_logging_cache.py::test_cache_hit_avoids_database PASSED       [ 54%]
+tests/test_logging_cache.py::test_cache_invalidated_after_create_update_delete PASSED [ 63%]
+tests/test_logging_cache.py::test_admin_change_invalidates_owners_cache PASSED [ 72%]
+tests/test_logging_cache.py::test_cache_never_leaks_between_users PASSED [ 81%]
+tests/test_logging_cache.py::test_cache_entries_expire_after_ttl PASSED  [ 90%]
+tests/test_logging_cache.py::test_cached_value_cannot_be_mutated_from_outside PASSED [100%]
 
 ============================== warnings summary ===============================
 ..\..\..\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\testclient.py:1
@@ -16,4 +24,4 @@ tests/test_logging_cache.py::test_application_logger_writes_real_log PASSED [100
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 3 passed, 1 warning in 0.23s =========================
+======================== 11 passed, 1 warning in 8.80s ========================
