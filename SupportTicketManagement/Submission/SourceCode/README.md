@@ -59,3 +59,11 @@ Public `POST /register` creates normal users and ignores public administrator ro
 $env:SESSION_SECRET="test-session-secret"
 pytest -q
 ```
+
+## Submission evidence
+
+- Scenario screenshots: `Submission/Swagger_Screenshots`
+- Pytest output: `Submission/Pytest_Results/pytest_execution.txt`
+- Application log: `Submission/Logs/application.log`
+- Scenario trace: `SCENARIO_VERIFICATION_SHEET.md`
+- Final commit: `c52e66f7c879cc38d32cef99c5dbef894f27d424`
