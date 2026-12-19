@@ -1,0 +1,383 @@
+2026-12-19 13:47:39,868 INFO support_ticket_app Administrator account seeded
+2026-12-19 13:47:40,902 INFO support_ticket_app New user registered: id=1
+2026-12-19 13:47:41,437 INFO support_ticket_app User logged in successfully: id=1
+2026-12-19 13:47:41,458 INFO support_ticket_app Ticket retrieved: id=1
+2026-12-19 13:47:42,200 INFO support_ticket_app New user registered: id=1
+2026-12-19 13:47:42,552 INFO support_ticket_app User logged in successfully: id=1
+2026-12-19 13:47:42,570 WARNING support_ticket_app Ticket not found: id=99
+2026-12-19 13:47:42,570 WARNING support_ticket_app Ticket not found: /tickets/99
+2026-12-19 13:47:43,323 INFO support_ticket_app New user registered: id=1
+2026-12-19 13:47:43,870 INFO support_ticket_app User logged in successfully: id=1
+2026-12-19 13:47:43,894 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:47:44,412 INFO support_ticket_app New user registered: id=1
+2026-12-19 13:47:44,769 INFO support_ticket_app User logged in successfully: id=1
+2026-12-19 13:47:44,769 ERROR support_ticket_app Database exception during ticket retrieval
+Traceback (most recent call last):
+  File "C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\main.py", line 215, in get_ticket
+    ticket = service.get_ticket(db, ticket_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+RuntimeError: controlled failure
+2026-12-19 13:47:45,309 INFO support_ticket_app New user registered: id=1
+2026-12-19 13:47:45,685 INFO support_ticket_app User logged in successfully: id=1
+2026-12-19 13:47:45,701 INFO support_ticket_app Tickets retrieved for user dashboard: id=1
+2026-12-19 13:47:45,718 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:47:45,720 INFO support_ticket_app Tickets retrieved: id=1
+2026-12-19 13:47:45,735 INFO support_ticket_app Ticket retrieved: id=1
+2026-12-19 13:47:45,751 INFO support_ticket_app Ticket updated successfully: id=1
+2026-12-19 13:47:45,772 INFO support_ticket_app Ticket updated successfully: id=1
+2026-12-19 13:47:45,802 INFO support_ticket_app Ticket deleted: id=1
+2026-12-19 13:47:45,802 INFO support_ticket_app User logged out
+2026-12-19 13:47:45,802 WARNING support_ticket_app Unauthorized access attempt: /tickets
+2026-12-19 13:47:45,870 WARNING support_ticket_app Request validation failure: [{'type': 'value_error', 'loc': ('body', 'email'), 'msg': 'value is not a valid email address: An email address must have an @-sign.', 'input': 'not-an-email', 'ctx': {'reason': 'An email address must have an @-sign.'}}]
+2026-12-19 13:47:46,284 INFO support_ticket_app New user registered: id=1
+2026-12-19 13:47:46,284 WARNING support_ticket_app Request validation failure: [{'type': 'string_too_short', 'loc': ('body', 'name'), 'msg': 'String should have at least 1 character', 'input': '', 'ctx': {'min_length': 1}}]
+2026-12-19 13:47:46,678 WARNING support_ticket_app Invalid login credentials
+2026-12-19 13:47:46,694 WARNING support_ticket_app Unauthorized access attempt: /login
+2026-12-19 13:47:46,704 WARNING support_ticket_app Invalid login credentials
+2026-12-19 13:47:46,704 WARNING support_ticket_app Unauthorized access attempt: /login
+2026-12-19 13:47:46,786 WARNING support_ticket_app Unauthorized access attempt: /dashboard
+2026-12-19 13:47:47,244 INFO support_ticket_app New user registered: id=1
+2026-12-19 13:47:47,620 INFO support_ticket_app User logged in successfully: id=1
+2026-12-19 13:47:47,620 WARNING support_ticket_app Request validation failure: [{'type': 'missing', 'loc': ('body', 'title'), 'msg': 'Field required', 'input': {'description': 'x', 'category': 'Technical', 'priority': 'Low'}}]
+2026-12-19 13:47:47,636 WARNING support_ticket_app Request validation failure: [{'type': 'string_too_short', 'loc': ('body', 'description'), 'msg': 'String should have at least 1 character', 'input': '', 'ctx': {'min_length': 1}}]
+2026-12-19 13:47:47,636 WARNING support_ticket_app Request validation failure: [{'type': 'enum', 'loc': ('body', 'priority'), 'msg': "Input should be 'Low', 'Medium' or 'High'", 'input': 'Urgent', 'ctx': {'expected': "'Low', 'Medium' or 'High'"}}]
+2026-12-19 13:47:47,636 WARNING support_ticket_app Request validation failure: [{'type': 'enum', 'loc': ('body', 'category'), 'msg': "Input should be 'Technical', 'Billing' or 'General'", 'input': 'Accounts', 'ctx': {'expected': "'Technical', 'Billing' or 'General'"}}]
+2026-12-19 13:47:47,652 WARNING support_ticket_app Ticket not found: id=999
+2026-12-19 13:47:47,652 WARNING support_ticket_app Ticket not found: /tickets/999
+2026-12-19 13:47:47,652 WARNING support_ticket_app Ticket not found: id=999
+2026-12-19 13:47:47,652 WARNING support_ticket_app Ticket not found: /tickets/999
+2026-12-19 13:47:47,669 WARNING support_ticket_app Ticket not found: id=999
+2026-12-19 13:47:47,669 WARNING support_ticket_app Ticket not found: /tickets/999
+2026-12-19 13:47:48,235 INFO support_ticket_app New user registered: id=1
+2026-12-19 13:47:48,670 INFO support_ticket_app User logged in successfully: id=1
+2026-12-19 13:47:48,685 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:47:48,701 INFO support_ticket_app User logged out
+2026-12-19 13:47:49,121 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:47:49,530 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:47:49,545 WARNING support_ticket_app Forbidden access attempt: /tickets/1
+2026-12-19 13:47:49,571 WARNING support_ticket_app Forbidden access attempt: /admin/dashboard
+2026-12-19 13:47:49,585 WARNING support_ticket_app Forbidden access attempt: /admin/tickets/1
+2026-12-19 13:47:49,674 WARNING support_ticket_app Invalid login credentials
+2026-12-19 13:47:49,676 WARNING support_ticket_app Unauthorized access attempt: /login
+2026-12-19 13:48:07,036 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:48:07,545 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:48:07,545 WARNING support_ticket_app Forbidden access attempt: /tickets/1
+2026-12-19 13:48:08,701 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:48:09,058 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:48:09,058 WARNING support_ticket_app Ticket not found: id=99
+2026-12-19 13:48:09,058 WARNING support_ticket_app Ticket not found: /tickets/99
+2026-12-19 13:48:09,929 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:48:10,259 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:48:10,259 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:48:11,087 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:48:11,416 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:48:11,416 ERROR support_ticket_app Database exception during ticket retrieval
+Traceback (most recent call last):
+  File "C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\main.py", line 215, in get_ticket
+    ticket = service.get_ticket(db, ticket_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+RuntimeError: controlled failure
+2026-12-19 13:48:12,236 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:48:12,586 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:48:12,586 INFO support_ticket_app Tickets retrieved for user dashboard: id=2
+2026-12-19 13:48:12,620 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:48:12,622 INFO support_ticket_app Tickets retrieved: id=2
+2026-12-19 13:48:12,638 INFO support_ticket_app Ticket retrieved: id=1
+2026-12-19 13:48:12,662 INFO support_ticket_app Ticket updated successfully: id=1
+2026-12-19 13:48:12,698 INFO support_ticket_app Ticket updated successfully: id=1
+2026-12-19 13:48:12,701 INFO support_ticket_app Ticket deleted: id=1
+2026-12-19 13:48:12,717 INFO support_ticket_app User logged out
+2026-12-19 13:48:12,717 WARNING support_ticket_app Unauthorized access attempt: /tickets
+2026-12-19 13:48:13,187 WARNING support_ticket_app Request validation failure: [{'type': 'value_error', 'loc': ('body', 'email'), 'msg': 'value is not a valid email address: An email address must have an @-sign.', 'input': 'not-an-email', 'ctx': {'reason': 'An email address must have an @-sign.'}}]
+2026-12-19 13:48:13,644 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:48:13,652 WARNING support_ticket_app Request validation failure: [{'type': 'string_too_short', 'loc': ('body', 'name'), 'msg': 'String should have at least 1 character', 'input': '', 'ctx': {'min_length': 1}}]
+2026-12-19 13:48:14,036 WARNING support_ticket_app Invalid login credentials
+2026-12-19 13:48:14,036 WARNING support_ticket_app Unauthorized access attempt: /login
+2026-12-19 13:48:14,036 WARNING support_ticket_app Invalid login credentials
+2026-12-19 13:48:14,036 WARNING support_ticket_app Unauthorized access attempt: /login
+2026-12-19 13:48:14,450 WARNING support_ticket_app Unauthorized access attempt: /dashboard
+2026-12-19 13:48:14,828 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:48:15,142 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:48:15,158 WARNING support_ticket_app Request validation failure: [{'type': 'missing', 'loc': ('body', 'title'), 'msg': 'Field required', 'input': {'description': 'x', 'category': 'Technical', 'priority': 'Low'}}]
+2026-12-19 13:48:15,158 WARNING support_ticket_app Request validation failure: [{'type': 'string_too_short', 'loc': ('body', 'description'), 'msg': 'String should have at least 1 character', 'input': '', 'ctx': {'min_length': 1}}]
+2026-12-19 13:48:15,167 WARNING support_ticket_app Request validation failure: [{'type': 'enum', 'loc': ('body', 'priority'), 'msg': "Input should be 'Low', 'Medium' or 'High'", 'input': 'Urgent', 'ctx': {'expected': "'Low', 'Medium' or 'High'"}}]
+2026-12-19 13:48:15,167 WARNING support_ticket_app Request validation failure: [{'type': 'enum', 'loc': ('body', 'category'), 'msg': "Input should be 'Technical', 'Billing' or 'General'", 'input': 'Accounts', 'ctx': {'expected': "'Technical', 'Billing' or 'General'"}}]
+2026-12-19 13:48:15,175 WARNING support_ticket_app Ticket not found: id=999
+2026-12-19 13:48:15,175 WARNING support_ticket_app Ticket not found: /tickets/999
+2026-12-19 13:48:15,175 WARNING support_ticket_app Ticket not found: id=999
+2026-12-19 13:48:15,175 WARNING support_ticket_app Ticket not found: /tickets/999
+2026-12-19 13:48:15,186 WARNING support_ticket_app Ticket not found: id=999
+2026-12-19 13:48:15,186 WARNING support_ticket_app Ticket not found: /tickets/999
+2026-12-19 13:48:15,966 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:48:16,354 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:48:16,369 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:48:16,369 INFO support_ticket_app User logged out
+2026-12-19 13:48:16,727 INFO support_ticket_app New user registered: id=3
+2026-12-19 13:48:17,067 INFO support_ticket_app User logged in successfully: id=3
+2026-12-19 13:48:17,067 WARNING support_ticket_app Forbidden access attempt: /tickets/1
+2026-12-19 13:48:17,084 WARNING support_ticket_app Forbidden access attempt: /admin/dashboard
+2026-12-19 13:48:17,085 WARNING support_ticket_app Forbidden access attempt: /admin/tickets/1
+2026-12-19 13:48:17,808 INFO support_ticket_app User logged in successfully: id=1
+2026-12-19 13:48:17,822 INFO support_ticket_app Administrator retrieved all users
+2026-12-19 13:48:17,844 INFO support_ticket_app Administrator retrieved all tickets
+2026-12-19 13:48:18,212 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:48:18,516 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:48:18,536 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:48:18,552 INFO support_ticket_app User logged out
+2026-12-19 13:48:18,886 INFO support_ticket_app User logged in successfully: id=1
+2026-12-19 13:48:18,901 INFO support_ticket_app Administrator updated ticket status/priority: id=1
+2026-12-19 13:48:18,917 INFO support_ticket_app Ticket deleted: id=1
+2026-12-19 13:49:30,150 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:49:30,434 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:49:30,456 INFO support_ticket_app Ticket retrieved: id=1
+2026-12-19 13:49:31,122 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:49:31,357 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:49:31,357 WARNING support_ticket_app Ticket not found: id=99
+2026-12-19 13:49:31,357 WARNING support_ticket_app Ticket not found: /tickets/99
+2026-12-19 13:49:31,967 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:49:32,275 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:49:32,291 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:49:33,226 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:49:33,625 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:49:33,640 ERROR support_ticket_app Database exception during ticket retrieval
+Traceback (most recent call last):
+  File "C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\main.py", line 215, in get_ticket
+    ticket = service.get_ticket(db, ticket_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+RuntimeError: controlled failure
+2026-12-19 13:49:34,391 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:49:34,744 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:49:34,744 INFO support_ticket_app Tickets retrieved for user dashboard: id=2
+2026-12-19 13:49:34,768 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:49:34,768 INFO support_ticket_app Tickets retrieved: id=2
+2026-12-19 13:49:34,768 INFO support_ticket_app Ticket retrieved: id=1
+2026-12-19 13:49:34,792 INFO support_ticket_app Ticket updated successfully: id=1
+2026-12-19 13:49:34,800 INFO support_ticket_app Ticket updated successfully: id=1
+2026-12-19 13:49:34,844 INFO support_ticket_app Ticket deleted: id=1
+2026-12-19 13:49:34,868 INFO support_ticket_app User logged out
+2026-12-19 13:49:34,882 WARNING support_ticket_app Unauthorized access attempt: /tickets
+2026-12-19 13:49:35,336 WARNING support_ticket_app Request validation failure: [{'type': 'value_error', 'loc': ('body', 'email'), 'msg': 'value is not a valid email address: An email address must have an @-sign.', 'input': 'not-an-email', 'ctx': {'reason': 'An email address must have an @-sign.'}}]
+2026-12-19 13:49:35,707 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:49:35,726 WARNING support_ticket_app Request validation failure: [{'type': 'string_too_short', 'loc': ('body', 'name'), 'msg': 'String should have at least 1 character', 'input': '', 'ctx': {'min_length': 1}}]
+2026-12-19 13:49:36,017 WARNING support_ticket_app Invalid login credentials
+2026-12-19 13:49:36,017 WARNING support_ticket_app Unauthorized access attempt: /login
+2026-12-19 13:49:36,032 WARNING support_ticket_app Invalid login credentials
+2026-12-19 13:49:36,032 WARNING support_ticket_app Unauthorized access attempt: /login
+2026-12-19 13:49:36,404 WARNING support_ticket_app Unauthorized access attempt: /dashboard
+2026-12-19 13:49:36,780 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:49:37,033 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:49:37,033 WARNING support_ticket_app Request validation failure: [{'type': 'missing', 'loc': ('body', 'title'), 'msg': 'Field required', 'input': {'description': 'x', 'category': 'Technical', 'priority': 'Low'}}]
+2026-12-19 13:49:37,033 WARNING support_ticket_app Request validation failure: [{'type': 'string_too_short', 'loc': ('body', 'description'), 'msg': 'String should have at least 1 character', 'input': '', 'ctx': {'min_length': 1}}]
+2026-12-19 13:49:37,033 WARNING support_ticket_app Request validation failure: [{'type': 'enum', 'loc': ('body', 'priority'), 'msg': "Input should be 'Low', 'Medium' or 'High'", 'input': 'Urgent', 'ctx': {'expected': "'Low', 'Medium' or 'High'"}}]
+2026-12-19 13:49:37,033 WARNING support_ticket_app Request validation failure: [{'type': 'enum', 'loc': ('body', 'category'), 'msg': "Input should be 'Technical', 'Billing' or 'General'", 'input': 'Accounts', 'ctx': {'expected': "'Technical', 'Billing' or 'General'"}}]
+2026-12-19 13:49:37,033 WARNING support_ticket_app Ticket not found: id=999
+2026-12-19 13:49:37,049 WARNING support_ticket_app Ticket not found: /tickets/999
+2026-12-19 13:49:37,049 WARNING support_ticket_app Ticket not found: id=999
+2026-12-19 13:49:37,049 WARNING support_ticket_app Ticket not found: /tickets/999
+2026-12-19 13:49:37,061 WARNING support_ticket_app Ticket not found: id=999
+2026-12-19 13:49:37,061 WARNING support_ticket_app Ticket not found: /tickets/999
+2026-12-19 13:49:37,756 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:49:38,015 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:49:38,025 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:49:38,025 INFO support_ticket_app User logged out
+2026-12-19 13:49:38,290 INFO support_ticket_app New user registered: id=3
+2026-12-19 13:49:38,575 INFO support_ticket_app User logged in successfully: id=3
+2026-12-19 13:49:38,591 WARNING support_ticket_app Forbidden access attempt: /tickets/1
+2026-12-19 13:49:38,591 WARNING support_ticket_app Forbidden access attempt: /admin/dashboard
+2026-12-19 13:49:38,591 WARNING support_ticket_app Forbidden access attempt: /admin/tickets/1
+2026-12-19 13:49:39,191 INFO support_ticket_app User logged in successfully: id=1
+2026-12-19 13:49:39,207 INFO support_ticket_app Administrator retrieved all users
+2026-12-19 13:49:39,207 INFO support_ticket_app Administrator retrieved all tickets
+2026-12-19 13:49:39,476 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:49:39,758 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:49:39,791 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:49:39,799 INFO support_ticket_app User logged out
+2026-12-19 13:49:40,098 INFO support_ticket_app User logged in successfully: id=1
+2026-12-19 13:49:40,098 INFO support_ticket_app Administrator updated ticket status/priority: id=1
+2026-12-19 13:49:40,122 INFO support_ticket_app Ticket deleted: id=1
+2026-12-19 13:50:48,656 INFO support_ticket_app Administrator account seeded
+2026-12-19 13:51:16,482 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:51:16,923 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:51:17,041 INFO support_ticket_app Tickets retrieved for user dashboard: id=2
+2026-12-19 13:51:17,178 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:51:17,328 INFO support_ticket_app Tickets retrieved: id=2
+2026-12-19 13:51:17,433 INFO support_ticket_app Ticket retrieved: id=1
+2026-12-19 13:51:17,566 INFO support_ticket_app Ticket updated successfully: id=1
+2026-12-19 13:51:17,742 INFO support_ticket_app Ticket updated successfully: id=1
+2026-12-19 13:51:17,888 INFO support_ticket_app Ticket deleted: id=1
+2026-12-19 13:51:18,019 INFO support_ticket_app User logged out
+2026-12-19 13:51:18,151 WARNING support_ticket_app Unauthorized access attempt: /dashboard
+2026-12-19 13:51:18,614 INFO support_ticket_app User logged in successfully: id=1
+2026-12-19 13:51:18,939 INFO support_ticket_app Administrator retrieved all users
+2026-12-19 13:51:19,058 INFO support_ticket_app Administrator retrieved all tickets
+2026-12-19 13:51:19,175 WARNING support_ticket_app Ticket not found: id=1
+2026-12-19 13:51:19,175 WARNING support_ticket_app Ticket not found: /admin/tickets/1
+2026-12-19 13:51:19,350 WARNING support_ticket_app Ticket not found: id=1
+2026-12-19 13:51:19,355 WARNING support_ticket_app Ticket not found: /admin/tickets/1
+2026-12-19 13:51:19,490 WARNING support_ticket_app Ticket not found: id=1
+2026-12-19 13:51:19,490 WARNING support_ticket_app Ticket not found: /tickets/1
+2026-12-19 13:51:29,205 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:51:29,341 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:51:29,781 INFO support_ticket_app User logged in successfully: id=1
+2026-12-19 13:51:29,975 INFO support_ticket_app Administrator updated ticket status/priority: id=1
+2026-12-19 13:51:30,125 INFO support_ticket_app Administrator updated ticket status/priority: id=1
+2026-12-19 13:51:30,275 INFO support_ticket_app Ticket deleted: id=1
+2026-12-19 13:51:30,400 WARNING support_ticket_app Request validation failure: [{'type': 'value_error', 'loc': ('body', 'email'), 'msg': 'value is not a valid email address: An email address must have an @-sign.', 'input': 'asha.example.com', 'ctx': {'reason': 'An email address must have an @-sign.'}}]
+2026-12-19 13:51:30,625 WARNING support_ticket_app Request validation failure: [{'type': 'missing', 'loc': ('body', 'name'), 'msg': 'Field required', 'input': {'email': 'new@example.com', 'password': 'Support@123'}}]
+2026-12-19 13:51:31,090 WARNING support_ticket_app Invalid login credentials
+2026-12-19 13:51:31,090 WARNING support_ticket_app Unauthorized access attempt: /login
+2026-12-19 13:51:31,217 WARNING support_ticket_app Invalid login credentials
+2026-12-19 13:51:31,218 WARNING support_ticket_app Unauthorized access attempt: /login
+2026-12-19 13:51:31,332 WARNING support_ticket_app Forbidden access attempt: /dashboard
+2026-12-19 13:51:31,900 INFO support_ticket_app New user registered: id=3
+2026-12-19 13:51:32,050 WARNING support_ticket_app Request validation failure: [{'type': 'missing', 'loc': ('body', 'title'), 'msg': 'Field required', 'input': {'description': 'x', 'category': 'Technical', 'priority': 'Low'}}]
+2026-12-19 13:51:32,199 WARNING support_ticket_app Request validation failure: [{'type': 'string_too_short', 'loc': ('body', 'description'), 'msg': 'String should have at least 1 character', 'input': '', 'ctx': {'min_length': 1}}]
+2026-12-19 13:51:32,332 WARNING support_ticket_app Request validation failure: [{'type': 'enum', 'loc': ('body', 'priority'), 'msg': "Input should be 'Low', 'Medium' or 'High'", 'input': 'Urgent', 'ctx': {'expected': "'Low', 'Medium' or 'High'"}}]
+2026-12-19 13:51:32,450 WARNING support_ticket_app Ticket not found: id=999
+2026-12-19 13:51:32,455 WARNING support_ticket_app Ticket not found: /tickets/999
+2026-12-19 13:51:32,580 WARNING support_ticket_app Ticket not found: id=999
+2026-12-19 13:51:32,581 WARNING support_ticket_app Ticket not found: /tickets/999
+2026-12-19 13:51:32,691 WARNING support_ticket_app Ticket not found: id=999
+2026-12-19 13:51:32,698 WARNING support_ticket_app Ticket not found: /tickets/999
+2026-12-19 13:51:32,840 WARNING support_ticket_app Request validation failure: [{'type': 'enum', 'loc': ('body', 'category'), 'msg': "Input should be 'Technical', 'Billing' or 'General'", 'input': 'Accounts', 'ctx': {'expected': "'Technical', 'Billing' or 'General'"}}]
+2026-12-19 13:51:39,697 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:51:39,808 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:51:39,933 WARNING support_ticket_app Forbidden access attempt: /admin/dashboard
+2026-12-19 13:51:40,064 WARNING support_ticket_app Forbidden access attempt: /admin/tickets/1
+2026-12-19 13:51:40,180 INFO support_ticket_app User logged out
+2026-12-19 13:51:40,278 WARNING support_ticket_app Unauthorized access attempt: /dashboard
+2026-12-19 13:51:40,738 INFO support_ticket_app New user registered: id=4
+2026-12-19 13:51:41,105 INFO support_ticket_app User logged in successfully: id=4
+2026-12-19 13:51:41,274 WARNING support_ticket_app Forbidden access attempt: /tickets/1
+2026-12-19 13:52:05,808 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:52:06,188 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:52:06,208 INFO support_ticket_app Ticket retrieved: id=1
+2026-12-19 13:52:07,341 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:52:07,863 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:52:07,879 WARNING support_ticket_app Ticket not found: id=99
+2026-12-19 13:52:07,879 WARNING support_ticket_app Ticket not found: /tickets/99
+2026-12-19 13:52:08,999 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:52:09,552 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:52:09,557 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:52:10,773 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:52:11,240 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:52:11,259 ERROR support_ticket_app Database exception during ticket retrieval
+Traceback (most recent call last):
+  File "C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\main.py", line 215, in get_ticket
+    ticket = service.get_ticket(db, ticket_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+RuntimeError: controlled failure
+2026-12-19 13:52:12,292 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:52:12,822 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:52:12,838 ERROR support_ticket_app Database exception during ticket creation
+Traceback (most recent call last):
+  File "C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\main.py", line 182, in create_ticket
+    ticket = service.create_ticket(db, user_id, data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+RuntimeError: controlled database failure
+2026-12-19 13:52:14,096 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:52:14,514 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:52:14,522 ERROR support_ticket_app Database exception during ticket retrieval
+Traceback (most recent call last):
+  File "C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement\main.py", line 215, in get_ticket
+    ticket = service.get_ticket(db, ticket_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+RuntimeError: controlled retrieval failure
+2026-12-19 13:52:15,636 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:52:16,138 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:52:16,157 INFO support_ticket_app Tickets retrieved for user dashboard: id=2
+2026-12-19 13:52:16,188 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:52:16,188 INFO support_ticket_app Tickets retrieved: id=2
+2026-12-19 13:52:16,213 INFO support_ticket_app Ticket retrieved: id=1
+2026-12-19 13:52:16,245 INFO support_ticket_app Ticket updated successfully: id=1
+2026-12-19 13:52:16,272 INFO support_ticket_app Ticket updated successfully: id=1
+2026-12-19 13:52:16,288 INFO support_ticket_app Ticket deleted: id=1
+2026-12-19 13:52:16,296 INFO support_ticket_app User logged out
+2026-12-19 13:52:16,306 WARNING support_ticket_app Unauthorized access attempt: /tickets
+2026-12-19 13:52:16,809 WARNING support_ticket_app Request validation failure: [{'type': 'value_error', 'loc': ('body', 'email'), 'msg': 'value is not a valid email address: An email address must have an @-sign.', 'input': 'not-an-email', 'ctx': {'reason': 'An email address must have an @-sign.'}}]
+2026-12-19 13:52:17,257 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:52:17,272 WARNING support_ticket_app Request validation failure: [{'type': 'string_too_short', 'loc': ('body', 'name'), 'msg': 'String should have at least 1 character', 'input': '', 'ctx': {'min_length': 1}}]
+2026-12-19 13:52:17,714 WARNING support_ticket_app Invalid login credentials
+2026-12-19 13:52:17,723 WARNING support_ticket_app Unauthorized access attempt: /login
+2026-12-19 13:52:17,723 WARNING support_ticket_app Invalid login credentials
+2026-12-19 13:52:17,723 WARNING support_ticket_app Unauthorized access attempt: /login
+2026-12-19 13:52:18,229 WARNING support_ticket_app Unauthorized access attempt: /dashboard
+2026-12-19 13:52:18,664 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:52:19,122 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:52:19,130 WARNING support_ticket_app Request validation failure: [{'type': 'missing', 'loc': ('body', 'title'), 'msg': 'Field required', 'input': {'description': 'x', 'category': 'Technical', 'priority': 'Low'}}]
+2026-12-19 13:52:19,139 WARNING support_ticket_app Request validation failure: [{'type': 'string_too_short', 'loc': ('body', 'description'), 'msg': 'String should have at least 1 character', 'input': '', 'ctx': {'min_length': 1}}]
+2026-12-19 13:52:19,173 WARNING support_ticket_app Request validation failure: [{'type': 'enum', 'loc': ('body', 'priority'), 'msg': "Input should be 'Low', 'Medium' or 'High'", 'input': 'Urgent', 'ctx': {'expected': "'Low', 'Medium' or 'High'"}}]
+2026-12-19 13:52:19,181 WARNING support_ticket_app Request validation failure: [{'type': 'enum', 'loc': ('body', 'category'), 'msg': "Input should be 'Technical', 'Billing' or 'General'", 'input': 'Accounts', 'ctx': {'expected': "'Technical', 'Billing' or 'General'"}}]
+2026-12-19 13:52:19,207 WARNING support_ticket_app Ticket not found: id=999
+2026-12-19 13:52:19,208 WARNING support_ticket_app Ticket not found: /tickets/999
+2026-12-19 13:52:19,214 WARNING support_ticket_app Ticket not found: id=999
+2026-12-19 13:52:19,222 WARNING support_ticket_app Ticket not found: /tickets/999
+2026-12-19 13:52:19,230 WARNING support_ticket_app Ticket not found: id=999
+2026-12-19 13:52:19,230 WARNING support_ticket_app Ticket not found: /tickets/999
+2026-12-19 13:52:20,207 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:52:20,664 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:52:20,689 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:52:20,697 INFO support_ticket_app User logged out
+2026-12-19 13:52:21,221 INFO support_ticket_app New user registered: id=3
+2026-12-19 13:52:21,722 INFO support_ticket_app User logged in successfully: id=3
+2026-12-19 13:52:21,748 WARNING support_ticket_app Forbidden access attempt: /tickets/1
+2026-12-19 13:52:21,765 WARNING support_ticket_app Forbidden access attempt: /admin/dashboard
+2026-12-19 13:52:21,773 WARNING support_ticket_app Forbidden access attempt: /admin/tickets/1
+2026-12-19 13:52:22,855 INFO support_ticket_app User logged in successfully: id=1
+2026-12-19 13:52:22,897 INFO support_ticket_app Administrator retrieved all users
+2026-12-19 13:52:22,914 INFO support_ticket_app Administrator retrieved all tickets
+2026-12-19 13:52:23,414 INFO support_ticket_app New user registered: id=2
+2026-12-19 13:52:23,838 INFO support_ticket_app User logged in successfully: id=2
+2026-12-19 13:52:23,863 INFO support_ticket_app Ticket created successfully: id=1
+2026-12-19 13:52:23,872 INFO support_ticket_app User logged out
+2026-12-19 13:52:24,297 INFO support_ticket_app User logged in successfully: id=1
+2026-12-19 13:52:24,338 INFO support_ticket_app Administrator updated ticket status/priority: id=1
+2026-12-19 13:52:24,364 INFO support_ticket_app Ticket deleted: id=1
