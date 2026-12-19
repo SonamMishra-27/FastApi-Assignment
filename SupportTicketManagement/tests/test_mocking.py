@@ -1,4 +1,5 @@
 from unittest.mock import MagicMock
+from fastapi.testclient import TestClient
 
 from fastapi.testclient import TestClient
 from fastapi import HTTPException
@@ -91,3 +92,14 @@ def test_controlled_retrieval_failure(client):
     client.post("/login", json={"email": "failure2@example.com", "password": "Support@123"})
     r = client.get("/tickets/1")
     assert r.status_code == 500
+
+
+def test_controlled_unexpected_exception(client):
+    @app.get("/__test__/unexpected")
+    def controlled_unexpected_route():
+        raise RuntimeError("controlled unexpected exception")
+
+    with TestClient(app, raise_server_exceptions=False) as controlled_client:
+        r = controlled_client.get("/__test__/unexpected")
+        assert r.status_code == 500
+        assert r.json() == {"detail": "An unexpected error occurred"}
