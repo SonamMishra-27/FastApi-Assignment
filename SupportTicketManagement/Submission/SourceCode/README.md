@@ -11,7 +11,7 @@ This project is a FastAPI REST API for registered normal users and an environmen
 - SQLAlchemy
 - Pydantic
 - Starlette `SessionMiddleware`
-- Python `bcrypt`/`passlib` password hashing
+- Python `bcrypt` password hashing
 - Python built-in logging
 - Per-user in-memory dictionary cache
 - Pytest and FastAPI `TestClient`
