@@ -65,7 +65,11 @@ seed_admin()
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
-    logger.warning("Request validation failure: %s", exc.errors())
+    safe_errors = [
+        {"loc": error["loc"], "msg": error["msg"], "type": error["type"]}
+        for error in exc.errors()
+    ]
+    logger.warning("Request validation failure: %s", safe_errors)
     return JSONResponse(status_code=422, content={"detail": exc.errors()})
 
 @app.exception_handler(HTTPException)

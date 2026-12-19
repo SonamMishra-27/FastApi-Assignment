@@ -1,0 +1,32 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.1, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Sonam\AppData\Local\Programs\Python\Python311\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sonam\Desktop\Fast_Api Assignment\SupportTicketManagement
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 15 items
+
+tests/test_logging_cache.py::test_cache_stores_and_distinguishes_users PASSED [  6%]
+tests/test_logging_cache.py::test_cache_invalidation_removes_entry PASSED [ 13%]
+tests/test_logging_cache.py::test_application_logger_writes_real_log PASSED [ 20%]
+tests/test_mocking.py::test_mock_get_success PASSED                      [ 26%]
+tests/test_mocking.py::test_mock_get_not_found PASSED                    [ 33%]
+tests/test_mocking.py::test_mock_post_success PASSED                     [ 40%]
+tests/test_mocking.py::test_mocked_exception PASSED                      [ 46%]
+tests/test_mocking.py::test_controlled_database_creation_failure PASSED  [ 53%]
+tests/test_mocking.py::test_controlled_retrieval_failure PASSED          [ 60%]
+tests/test_mocking.py::test_controlled_unexpected_exception PASSED       [ 66%]
+tests/test_tickets.py::test_p01_p10_normal_workflow PASSED               [ 73%]
+tests/test_tickets.py::test_negative_registration_and_login PASSED       [ 80%]
+tests/test_tickets.py::test_ticket_validation_and_not_found PASSED       [ 86%]
+tests/test_tickets.py::test_cross_user_and_admin_authorization PASSED    [ 93%]
+tests/test_tickets.py::test_admin_workflow PASSED                        [100%]
+
+============================== warnings summary ===============================
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Sonam\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 15 passed, 1 warning in 26.92s ========================
